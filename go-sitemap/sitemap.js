@@ -5,16 +5,23 @@ const toggleButtons = document.querySelectorAll('.version-toggle button');
 function showVersion(version) {
   sessionStorage.setItem('go-sitemap-version', version);
   map.innerHTML = originalMap;
+  map.classList.toggle('version-two', version === '2');
   if (version === '2') {
     map.querySelector('.landing').remove();
     const goals = map.querySelector('.goals');
     goals.href = 'goals-landing-v2.html';
-    goals.innerHTML = '<span>Goals Tab and G&amp;O Landing</span><span>-outcome visualizations &amp; reporting</span><span>-browse, search &amp; filter goals</span><span>-recs entry point</span>';
+    goals.innerHTML = '<strong>Goals Tab and G&amp;O Landing</strong><span>Goal outcome highlights</span><span>Goals entry points</span><span>Recs highlights &amp; entry points</span>';
     const recs = map.querySelector('.recs');
     recs.href = 'recs-landing-v2.html';
-    recs.insertAdjacentHTML('beforeend', '<span>-goals entry point</span>');
+    recs.innerHTML = '<strong>Recommendations Tab &amp; Landing</strong><span>Browse, search &amp; filter recs</span><span>Manage all recs entry point</span><span>Goals entry point</span>';
+    const paths = map.querySelectorAll('.connections g path');
+    paths[3].setAttribute('d', 'M 434 272 H 541 Q 565 272 565 296 V 408');
+    paths[4].setAttribute('d', 'M 1105 272 H 1064 Q 1040 272 1040 296 V 408');
+    paths[5].setAttribute('d', 'M 1431 272 H 1443 Q 1467 272 1467 296 V 408');
+    paths[0].remove();
+    paths[1].remove();
     const svgGroup = map.querySelector('.connections g');
-    svgGroup.innerHTML = '<path d="M 298 145 H 63 Q 48 145 48 160 V 226" /><path d="M 444 145 H 466 Q 481 145 481 160 V 218" /><path d="M 465 145 H 764" marker-start="url(#arrow)" /><path d="M 768 145 H 745 Q 730 145 730 160 V 218" /><path d="M 914 145 H 935 Q 950 145 950 160 V 218" /><path d="M 98 256 H 116" /><path d="M 214 256 H 235" /><path d="M 334 256 H 405" /><path d="M 556 256 H 653" marker-start="url(#arrow)" /><path d="M 878 256 H 805" /><path d="M 730 291 V 345" />';
+    svgGroup.insertAdjacentHTML('beforeend', '<path d="M 434 272 H 1105" marker-start="url(#arrow)" />');
   }
   toggleButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.version === version)));
   const sitemapLink = document.querySelector('.overlay-sitemap-link');

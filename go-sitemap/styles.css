@@ -24,7 +24,7 @@ h1 { margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; }
 .create-placeholder { display: flex; align-items: center; justify-content: center; width: 130px; height: 40px; flex: 0 0 130px; background: #e2e8f0; border-radius: 6px; }
 .page-content { display: flex; flex: 1; flex-direction: column; gap: 24px; padding: 24px; }
 .content-placeholder { flex: 1; min-height: 140px; display: flex; align-items: center; justify-content: center; padding: 24px; text-align: center; background: var(--primary-foreground, white); border: 1px dashed #020617; border-radius: 16px; }
-.sitemap-overlay { position: fixed; z-index: 10; left: 28px; bottom: 20px; width: min(440px, calc(100vw - 40px)); aspect-ratio: 2.25; border: 1px solid #e2e8f0; border-radius: 6px; background: white; box-shadow: 0 0 4px #00000014, 0 0 1px #00000014, 0 6px 8px #0000000f; }
+.sitemap-overlay { position: fixed; z-index: 10; left: 28px; bottom: 20px; width: min(440px, calc(100vw - 40px)); aspect-ratio: 1606 / 924; border: 1px solid #e2e8f0; border-radius: 6px; background: white; box-shadow: 0 0 4px #00000014, 0 0 1px #00000014, 0 6px 8px #0000000f; }
 .sitemap-overlay[hidden], .sitemap-restore[hidden] { display: none; }
 .sitemap-restore { position: fixed; z-index: 10; left: 44px; bottom: 32px; display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 10px; color: #020617; background: #f1f5f9; cursor: pointer; }
 .sitemap-restore svg { width: 20px; height: 20px; }
@@ -36,3 +36,7 @@ h1 { margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; }
   .page-heading { gap: 12px; }
   .page-content { padding: 16px; gap: 16px; }
 }
+
+.page-landing .window { background: #ECF6FD; }
+.page-goal .window { background: #FCF6FF; }
+.page-recommendation .window { background: #FFFFF5; }

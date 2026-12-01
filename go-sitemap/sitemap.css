@@ -9,28 +9,32 @@ body { background: #303340; font-family: Lato, Arial, sans-serif; }
 .version-toggle button[aria-pressed="true"] { background: #f1f5f9; }
 .version-toggle button:focus-visible { outline: 2px solid #315fbc; outline-offset: -2px; }
 .version-toggle svg { width: 16px; height: 16px; }
-.map-scroll { width: min(100%, 1440px); overflow-x: auto; }
-.map { position: relative; width: 100%; min-width: 850px; aspect-ratio: 1024 / 419; }
+.map-scroll { width: min(85%, 1150px); overflow-x: auto; }
+.map { position: relative; width: 100%; min-width: 850px; aspect-ratio: 1606 / 924; container-type: inline-size; }
 .overlay-controls { display: none; }
 .overlay-sitemap-link { display: none; }
 .connections { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.connections g { fill: none; stroke: #aaa; stroke-width: 2; marker-end: url(#arrow); }
-.connections marker path { fill: none; stroke: #aaa; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
-.node { position: absolute; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: .5%; border: 2px solid #bcbcbc; border-radius: 4px; background: #757575; color: white; text-align: center; text-decoration: none; line-height: 1.4; font-size: clamp(7px, .78vw, 11px); }
-.node:hover { background: #5f5f5f; }
+.connections g { fill: none; stroke: #aaa; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; marker-end: url(#arrow); }
+.connections marker path { fill: none; stroke: #aaa; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.node { position: absolute; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 1%; border: max(1px, .25cqw) solid #aaa; border-radius: .5cqw; color: #444; text-align: left; text-decoration: none; line-height: 1.5; font-size: 1cqw; font-weight: 400; }
+.node strong { font-size: 1em; line-height: 1.35; font-weight: 700; }
+.node:hover { filter: brightness(.96); }
 .node:focus-visible { outline: 3px solid #315fbc; outline-offset: 3px; }
-.landing { left: 49.69%; top: 0; width: 18%; height: 16.71%; }
-.goals { left: 27.23%; top: 26.49%; width: 18%; height: 16.71%; }
-.recs { left: 74.9%; top: 26.49%; width: 14.26%; height: 16.71%; }
-.create, .step-one, .step-two { top: 54.89%; width: 9.38%; height: 12.65%; }
-.create { left: 0; }
-.step-one { left: 11.62%; }
-.step-two { left: 23.24%; }
-.goal-detail, .rec-detail, .manage-all { top: 52.74%; width: 14.26%; height: 16.71%; }
-.goal-detail { left: 39.84%; }
-.rec-detail { left: 64.06%; }
-.manage-all { left: 85.74%; }
-.manage-single { left: 63.87%; top: 83.29%; width: 14.65%; height: 16.71%; }
+.landing { left: 41.16%; top: 0; width: 15.88%; height: 13.85%; background: #ECF6FD; }
+.goals { left: 10.02%; top: 22.51%; width: 20.61%; height: 13.85%; }
+.version-two .goals { width: 16.5%; }
+.version-two .recs { left: 69.3%; width: 19.3%; }
+.recs { left: 69.30%; top: 22.51%; width: 16.94%; height: 13.85%; }
+.create, .step-one, .step-two { left: 0; width: 10.96%; height: 13.85%; }
+.create { top: 45.02%; }
+.step-one { top: 65.58%; }
+.step-two { top: 86.15%; }
+.goal-detail { left: 25.34%; top: 45.02%; width: 20.61%; height: 13.85%; }
+.rec-detail { left: 56.29%; top: 45.02%; width: 17.43%; height: 13.85%; }
+.manage-all { left: 82.57%; top: 45.02%; width: 17.43%; height: 13.85%; }
+.manage-single { left: 56.04%; top: 65.58%; width: 17.43%; height: 13.85%; }
+.goals, .create, .step-one, .step-two, .goal-detail { background: #FCF6FF; }
+.recs, .rec-detail, .manage-all, .manage-single { background: #FFFFF5; }
 @media (max-width: 900px) { .sitemap-page { padding: 16px; } .node { font-size: 8px; } }
 .overlay-mode, .overlay-mode body { width: 100%; height: 100%; min-height: 0; background: white; }
 .overlay-mode .sitemap-page { width: 100%; height: 100%; min-height: 0; margin: 0; padding: 12px; background: white; border-radius: 0; }
@@ -47,7 +51,7 @@ body { background: #303340; font-family: Lato, Arial, sans-serif; }
 .overlay-control img { display: block; }
 .overlay-control:hover { background: #e2e8f0; }
 .overlay-control:focus-visible { outline: 2px solid #315fbc; outline-offset: 2px; }
-.overlay-mode .node { font-size: 6px; font-weight: 700; border-width: .65px; border-radius: 1px; }
-.overlay-mode .node span:not(:first-child) { display: none; }
+.overlay-mode .node { font-size: 1.25cqw; border-width: .65px; border-radius: 1px; padding: .6%; padding-left: 6px; }
+.overlay-mode .node span { display: none; }
 .overlay-mode .connections g { stroke-width: 3; }
 .overlay-mode .connections marker path { stroke-width: 2; }
