@@ -10,31 +10,32 @@ body { background: #303340; font-family: Lato, Arial, sans-serif; }
 .version-toggle button:focus-visible { outline: 2px solid #315fbc; outline-offset: -2px; }
 .version-toggle svg { width: 16px; height: 16px; }
 .map-scroll { width: min(85%, 1150px); overflow-x: auto; }
-.map { position: relative; width: 100%; min-width: 850px; aspect-ratio: 1606 / 924; container-type: inline-size; }
+.map { position: relative; width: 100%; min-width: 1000px; aspect-ratio: 1916 / 924; container-type: inline-size; }
 .overlay-controls { display: none; }
 .overlay-sitemap-link { display: none; }
 .connections { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .connections g { fill: none; stroke: #aaa; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; marker-end: url(#arrow); }
 .connections marker path { fill: none; stroke: #aaa; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
-.node { position: absolute; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 1%; border: max(1px, .25cqw) solid #aaa; border-radius: .5cqw; color: #444; text-align: left; text-decoration: none; line-height: 1.5; font-size: 1cqw; font-weight: 400; }
+.node { position: absolute; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: .84%; border: max(1px, .21cqw) solid #aaa; border-radius: .42cqw; color: #444; text-align: left; text-decoration: none; line-height: 1.5; font-size: .84cqw; font-weight: 400; }
 .node strong { font-size: 1em; line-height: 1.35; font-weight: 700; }
 .node:hover { filter: brightness(.96); }
 .node:focus-visible { outline: 3px solid #315fbc; outline-offset: 3px; }
-.landing { left: 41.16%; top: 0; width: 15.88%; height: 13.85%; background: #ECF6FD; }
-.goals { left: 10.02%; top: 22.51%; width: 20.61%; height: 13.85%; }
-.version-two .goals { width: 16.5%; }
-.version-two .recs { left: 69.3%; width: 19.3%; }
-.recs { left: 69.30%; top: 22.51%; width: 16.94%; height: 13.85%; }
-.create, .step-one, .step-two { left: 0; width: 10.96%; height: 13.85%; }
+.landing { left: 34.50%; top: 0; width: 13.31%; height: 16.34%; background: #ECF6FD; }
+.goals { left: 8.40%; top: 22.51%; width: 17.28%; height: 13.85%; }
+.version-two .goals { width: 13.83%; height: 16.34%; }
+.version-two .recs { left: 58.09%; width: 16.18%; }
+.recs { left: 58.09%; top: 22.51%; width: 14.20%; height: 13.85%; }
+.create, .step-one, .step-two { left: 0; width: 9.19%; height: 13.85%; }
 .create { top: 45.02%; }
 .step-one { top: 65.58%; }
 .step-two { top: 86.15%; }
-.goal-detail { left: 25.34%; top: 45.02%; width: 20.61%; height: 13.85%; }
-.rec-detail { left: 56.29%; top: 45.02%; width: 17.43%; height: 13.85%; }
-.manage-all { left: 82.57%; top: 45.02%; width: 17.43%; height: 13.85%; }
-.manage-single { left: 56.04%; top: 65.58%; width: 17.43%; height: 13.85%; }
+.goal-detail { left: 21.24%; top: 45.02%; width: 16.49%; height: 19.16%; }
+.rec-detail { left: 47.18%; top: 45.02%; width: 14.20%; height: 19.16%; }
+.manage-all { left: 68.42%; top: 47.62%; width: 15.40%; height: 13.85%; }
+.manage-single { left: 46.97%; top: 71.32%; width: 14.61%; height: 16.45%; }
+.rollback { left: 90.81%; top: 47.62%; width: 9.19%; height: 13.85%; }
 .goals, .create, .step-one, .step-two, .goal-detail { background: #FCF6FF; }
-.recs, .rec-detail, .manage-all, .manage-single { background: #FFFFF5; }
+.recs, .rec-detail, .manage-all, .manage-single, .rollback { background: #FFFFF5; }
 @media (max-width: 900px) { .sitemap-page { padding: 16px; } .node { font-size: 8px; } }
 .overlay-mode, .overlay-mode body { width: 100%; height: 100%; min-height: 0; background: white; }
 .overlay-mode .sitemap-page { width: 100%; height: 100%; min-height: 0; margin: 0; padding: 12px; background: white; border-radius: 0; }

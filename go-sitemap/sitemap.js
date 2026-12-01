@@ -10,14 +10,15 @@ function showVersion(version) {
     map.querySelector('.landing').remove();
     const goals = map.querySelector('.goals');
     goals.href = 'goals-landing-v2.html';
-    goals.innerHTML = '<strong>Goals Tab and G&amp;O Landing</strong><span>Goal outcome highlights</span><span>Goals entry points</span><span>Recs highlights &amp; entry points</span>';
+    goals.innerHTML = '<strong>Goals Tab and G&amp;O Landing</strong><span>Goal outcome highlights</span><span>Goals entry points</span><span>Recs highlights &amp; entry points</span><span>Create goal entry point</span>';
     const recs = map.querySelector('.recs');
     recs.href = 'recs-landing-v2.html';
     recs.innerHTML = '<strong>Recommendations Tab &amp; Landing</strong><span>Browse, search &amp; filter recs</span><span>Manage all recs entry point</span><span>Goals entry point</span>';
     const paths = map.querySelectorAll('.connections g path');
     paths[3].setAttribute('d', 'M 434 272 H 541 Q 565 272 565 296 V 408');
     paths[4].setAttribute('d', 'M 1105 272 H 1064 Q 1040 272 1040 296 V 408');
-    paths[5].setAttribute('d', 'M 1431 272 H 1443 Q 1467 272 1467 296 V 408');
+    paths[5].setAttribute('d', 'M 1431 272 H 1443 Q 1467 272 1467 296 V 432');
+    paths[14].setAttribute('d', 'M 1828 432 V 296 Q 1828 272 1804 272 H 1431');
     paths[0].remove();
     paths[1].remove();
     const svgGroup = map.querySelector('.connections g');
