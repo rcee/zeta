@@ -6,16 +6,16 @@
     <title>G&amp;O Sitemap — Site map</title>
     <base target="_top" />
     <script>if (new URLSearchParams(location.search).has('overlay')) document.documentElement.classList.add('overlay-mode');</script>
-    <link rel="stylesheet" href="sitemap.css?v=19" />
+    <link rel="stylesheet" href="sitemap.css?v=21" />
   </head>
   <body>
     <main class="sitemap-page" aria-label="Goals and Outcomes site map">
       <h1 class="sitemap-title">Goals &amp; Outcomes Sitemap</h1>
-      <div class="version-toggle" role="group" aria-label="Sitemap version">
+      <div class="version-toggle" role="group" aria-label="Sitemap version" hidden>
         <button type="button" data-version="1" aria-label="Sitemap 1" aria-pressed="true"><img src="assets/network-1.svg" alt="" />1</button>
         <button type="button" data-version="2" aria-label="Sitemap 2" aria-pressed="false"><img src="assets/network-2.svg" alt="" />2</button>
       </div>
-      <a class="overlay-sitemap-link" href="sitemap.html?version=1" aria-label="Open sitemap 1"><img src="assets/network-overlay.svg" alt="" /><span>1</span></a>
+      <a class="overlay-sitemap-link" href="sitemap.html" aria-label="Open sitemap 1"><img src="assets/network-overlay.svg" alt="" /><span>1</span></a>
       <div class="overlay-controls" aria-label="Site map controls">
         <button class="overlay-control" type="button" aria-label="Minimize site map" onclick="window.parent.postMessage('minimize-sitemap', window.location.origin)">
           <img src="assets/minimize-2.svg" alt="" />
@@ -41,6 +41,7 @@
               <path d="M 565 601 V 836 Q 565 860 589 860 H 1443 Q 1467 860 1467 836 V 576" />
               <path d="M 1614 504 H 1732" />
               <path d="M 1828 432 V 296 Q 1828 272 1804 272 H 1393" />
+              <path d="M 1467 711 Q 1467 735 1443 735 H 1234" />
             </g>
           </svg>
           <a class="node landing" href="g-and-o-landing.html"><strong>G&amp;O Landing</strong><span>Goal outcome highlights</span><span>Goals entry points</span><span>Recs highlights &amp; entry points</span><span>Create goal entry point</span></a>
@@ -52,11 +53,11 @@
           <a class="node goal-detail" href="goal-detail.html"><strong>Goal Detail</strong><span>Single-goal outcome visuals &amp; reports</span><span>Manage goal</span><span>View goal-related recs</span><span>Manage goal-related recs</span><span>Create goal entry point</span></a>
           <a class="node rec-detail" href="rec-detail.html"><strong>Recommendation Detail</strong><span>What to expect</span><span>Why this works</span><span>View related goal(s)</span></a>
           <a class="node manage-all" href="manage-all-recs.html"><strong>Manage Recommendations</strong><span>Kanban board</span></a>
-          <a class="node manage-single" href="manage-single-rec.html"><strong>Manage Recommendation</strong><span>Configure single rec or test</span><span>Activate single rec or test</span><span>View single rec or test results</span></a>
+          <a class="node manage-single" href="manage-single-rec.html"><strong>Manage Single Recommendation</strong><span>Configure single rec or test</span><span>Activate single rec or test</span><span>View single rec or test results</span></a>
           <a class="node rollback" href="rollback-rec.html"><strong>Rollback Rec</strong></a>
         </div>
       </div>
     </main>
-    <script src="sitemap.js?v=13"></script>
+    <script src="sitemap.js?v=15"></script>
   </body>
 </html>

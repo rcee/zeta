@@ -4,6 +4,7 @@ const toggleButtons = document.querySelectorAll('.version-toggle button');
 
 function showVersion(version) {
   sessionStorage.setItem('go-sitemap-version', version);
+  document.querySelector('.version-toggle').hidden = version === '1';
   map.innerHTML = originalMap;
   map.classList.toggle('version-two', version === '2');
   if (version === '2') {
@@ -26,7 +27,7 @@ function showVersion(version) {
   }
   toggleButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.version === version)));
   const sitemapLink = document.querySelector('.overlay-sitemap-link');
-  sitemapLink.href = `sitemap.html?version=${version}`;
+  sitemapLink.href = version === '2' ? 'sitemap.html?version=2' : 'sitemap.html';
   sitemapLink.setAttribute('aria-label', `Open sitemap ${version}`);
   sitemapLink.querySelector('span').textContent = version;
 }
@@ -34,8 +35,15 @@ function showVersion(version) {
 toggleButtons.forEach(button => button.addEventListener('click', () => {
   showVersion(button.dataset.version);
   const url = new URL(location.href);
-  url.searchParams.set('version', button.dataset.version);
+  if (button.dataset.version === '2') url.searchParams.set('version', '2');
+  else url.searchParams.delete('version');
   history.replaceState(null, '', url);
 }));
-const requestedVersion = new URLSearchParams(location.search).get('version');
-showVersion(requestedVersion === '1' || requestedVersion === '2' ? requestedVersion : sessionStorage.getItem('go-sitemap-version') === '2' ? '2' : '1');
+const url = new URL(location.href);
+const requestedVersion = url.searchParams.get('version');
+const isOverlay = url.searchParams.has('overlay');
+showVersion(requestedVersion === '2' || (requestedVersion !== '1' && isOverlay && sessionStorage.getItem('go-sitemap-version') === '2') ? '2' : '1');
+if (requestedVersion === '1') {
+  url.searchParams.delete('version');
+  history.replaceState(null, '', url);
+}
