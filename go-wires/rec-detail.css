@@ -79,7 +79,7 @@ body[data-appearance="athena-dark"] .activation-card-icon img{filter:invert(1)}
 body[data-appearance="athena-dark"] .activation-card:not([aria-pressed="true"]) .activation-select{background:#27272a;color:#fafafa}
 @media(max-width:650px){.activation-cards{flex-wrap:wrap;gap:16px}.activation-card{width:min(100%,320px)}}
 .review-content{display:flex;justify-content:center;align-items:flex-start;gap:56px;padding:16px 0}
-.review-card{width:346px;min-width:0;max-width:100%}
+.review-card{width:500px;min-width:0;max-width:min(500px,100%)}
 .review-card .rec-card-description{margin:16px 0;font:500 12px/16px KPI-Lato,Lato,Arial,sans-serif;color:var(--muted)}
 .review-metrics{display:flex;gap:8px;min-width:0}
 .review-metrics .rec-metric{display:flex;min-width:0}
@@ -89,7 +89,6 @@ body[data-appearance="athena-dark"] .activation-card:not([aria-pressed="true"]) 
 .review-summary span{color:var(--muted)}.review-summary strong{color:#22c55e;font-weight:500}
 .review-settings{margin:0;min-width:145px;font:500 14px/20px KPI-Lato,Lato,Arial,sans-serif}
 .review-settings div+div{margin-top:16px}.review-settings dt{font:400 12px/12px Lato,Arial,sans-serif}.review-settings dd{margin:4px 0 0}
-.activation-notice{margin:16px 0 0}
 body[data-appearance="athena-dark"] .review-more,body[data-appearance="athena-dark"] .review-summary>div{background:#27272a}
 @media(max-width:650px){.review-content{flex-wrap:wrap;gap:20px;justify-content:flex-start}.review-card{width:100%}}
 .activate-table-wrap{width:100%;overflow-x:auto;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}

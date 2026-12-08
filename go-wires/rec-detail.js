@@ -48,7 +48,6 @@
     reviewView.hidden = activationStep !== 3;
     stepTriggers.forEach((button, index) => { button.disabled = index >= activationStep - 1; });
     continueButton.textContent = activationStep === 3 ? 'Activate Recommendation' : 'Continue';
-    document.querySelector('.activation-notice').hidden = true;
     stepItems.forEach((step, index) => {
       step.classList.toggle('current', index === activationStep - 1);
       step.classList.toggle('completed', index < activationStep - 1);
@@ -61,7 +60,6 @@
   continueButton.addEventListener('click', () => {
     if (activationStep === 1 && selected.size) { activationStep = 2; syncActivation(); }
     else if (activationStep === 2 && activationType) { activationStep = 3; syncActivation(); }
-    else if (activationStep === 3) document.querySelector('.activation-notice').hidden = false;
   });
   stepTriggers.forEach((button, index) => button.addEventListener('click', () => { activationStep = index + 1; syncActivation(); }));
   document.querySelectorAll('.activation-card').forEach(button => button.addEventListener('click', () => {
