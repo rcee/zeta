@@ -1,0 +1,97 @@
+:root{--foreground:#020617;--muted:#64748b;--primary:#2563eb;--secondary:#f1f5f9;--border:#e2e8f0;--card:rgba(255,255,255,.72);--radius:16px}*{box-sizing:border-box}html,body,#app{height:100%;margin:0}body{font:14px/20px Lato,Arial,sans-serif;color:var(--foreground)}button,input{font:inherit}button,a{ -webkit-tap-highlight-color:transparent}button{cursor:pointer}button:disabled{cursor:default;opacity:.45}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--primary);outline-offset:2px}[hidden]{display:none!important}.os-shell{height:100%;display:flex;align-items:center;gap:8px;padding:8px;overflow:hidden;background:url('assets/goals/background.png') center/cover no-repeat}.os-sidebar{height:100%;padding:12px 0;display:flex;flex:none;flex-direction:column;align-items:center;justify-content:space-between}.os-logo{width:36px;height:30px}.os-avatar{width:32px;height:32px;border-radius:50%}.os-rail{display:flex;flex-direction:column;gap:4px;padding:8px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.05);border-radius:6px}.rail-button{display:grid;place-items:center;width:32px;height:32px;padding:0;border:1px solid rgba(255,255,255,.2);border-radius:6px;background:rgba(255,255,255,.2);box-shadow:0 1px 2px rgba(26,26,26,.05)}.rail-button.selected{background:rgba(255,255,255,.8)}.rail-button img,.icon-button img,.history img,.tool-group img,.view-toggle img,.dates button img,.goal-icon img{display:block}.rail-divider{height:16px;border-top:1px solid rgba(255,255,255,.22);margin-top:8px}.os-window{min-width:0;height:100%;flex:1;display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--border);border-radius:16px;background:rgba(255,255,255,.8)}.os-header{height:48px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 16px;border-bottom:1px solid var(--border);background:rgba(255,255,255,.6);font-size:16px}.icon-button{display:grid;place-items:center;width:28px;height:28px;padding:0;border:0;background:transparent}.app-nav{min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:8px 16px;background:white}.nav-title{display:flex;align-items:center;gap:4px;font-weight:600}.nav-title>span{margin-left:4px}.history{display:grid;place-items:center;width:28px;height:28px;border:0;border-radius:8px;background:var(--secondary)}.primary-button{display:inline-flex;align-items:center;justify-content:center;height:28px;padding:0 10px;border-radius:8px;background:var(--primary);color:white;text-decoration:none;font-size:12px;font-weight:500}.os-content{flex:1;min-height:0;overflow:auto}.content{padding:16px}.content h1,.content h2{font-size:16px;line-height:24px;font-weight:600;margin:0 0 8px}.viz,.recommendation-placeholder{border:1px dashed #aab9ca;border-radius:16px;background:rgba(255,255,255,.7)}.viz{position:relative;display:flex;align-items:center;justify-content:center}.all-viz{height:230px}.viz-toggles{position:absolute;top:12px;left:0;right:0;display:flex;justify-content:center;gap:32px}.segmented{display:inline-flex;align-items:center;gap:0;padding:4px;border-radius:8px;background:rgba(241,245,249,.9)}.segmented button{border:0;border-radius:6px;background:transparent;color:var(--muted);padding:2px 8px;font-size:14px;line-height:20px;white-space:nowrap}.segmented button.active{background:#fff;color:var(--foreground);box-shadow:0 1px 3px rgba(26,26,26,.1)}.goals-section{margin-top:24px}.toolbar{display:flex;align-items:center;gap:12px;margin:8px 0 16px}.view-toggle button{width:56px;display:grid;place-items:center}.toolbar-divider{height:32px;border-left:1px solid var(--border)}.tool-group{display:flex;overflow:hidden;border-radius:8px;background:#f1f5f9}.tool-group button{display:grid;place-items:center;width:32px;height:32px;border:0;background:#fff}.tool-group button+button{border-left:1px solid var(--border)}.tool-group button:disabled{background:#f1f5f9}#goal-search{width:180px;padding:5px 8px;border:1px solid var(--border);border-radius:6px}.goal-grid,.recommendation-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.goal-card{min-width:0;display:flex;flex-direction:column;padding:16px;border-radius:16px;background:var(--card);color:inherit;text-decoration:none}.goal-card:hover{box-shadow:0 3px 12px #1e293b1c}.card-header,.card-identity,.progress-row,.forecast,.viz-top,.dates{display:flex;align-items:center;justify-content:space-between}.card-identity{gap:8px;justify-content:flex-start}.card-identity strong,.card-identity small{display:block;line-height:16px}.card-identity strong{font-size:12px}.card-identity small,.forecast,.updated{font-size:12px;line-height:16px;color:var(--muted)}.goal-icon{display:grid;place-items:center;width:32px;height:32px;background:var(--secondary);border:1px solid var(--border);border-radius:6px}.badge{padding:2px 8px;border-radius:9999px;background:#dcfce7;color:#16a34a;font-size:12px;line-height:16px}.progress-heading{margin-top:12px;color:var(--muted);font-size:12px}.progress-heading strong{color:var(--foreground);font-size:20px;line-height:28px}.progress-row{gap:16px}.progress-row strong{font-size:16px}.progress-track{height:8px;flex:1;overflow:hidden;border-radius:999px;background:#f1f5f9}.progress-track div{width:92%;height:100%;border-radius:inherit;background:var(--primary)}.card-description{height:60px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;margin:12px 0;font-size:14px;line-height:20px}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.metrics div{min-width:0;background:#fff;border:1px solid var(--border);border-radius:4px;padding:4px 6px}.metrics strong,.metrics small{display:block}.metrics strong{font-size:20px;line-height:20px}.metrics small{overflow:hidden;color:var(--muted);font-size:8px;line-height:10px;white-space:nowrap}.goal-card .updated{margin-top:16px}.goal-grid.list-view{grid-template-columns:1fr}.detail-overview{display:grid;grid-template-columns:2fr 1fr;gap:16px}.detail-viz{height:230px}.viz-top{position:absolute;top:12px;left:16px;right:16px;gap:8px}.viz-top .segmented{position:absolute;left:50%;transform:translateX(-50%)}.goal-info{font-size:14px;line-height:20px}.goal-info p{margin:20px 0 0}.dates{justify-content:flex-start;gap:18px;white-space:nowrap;font-size:12px}.dates span span{color:var(--muted);margin-right:4px}.dates button{display:grid;place-items:center;width:28px;height:28px;padding:0;border:0;border-radius:6px;background:var(--secondary)}.recommendations{margin-top:24px}.recommendations>.segmented{margin-bottom:16px}.recommendation-placeholder{height:188px;display:grid;place-items:center}.sitemap-overlay{position:fixed;z-index:10;left:28px;bottom:20px;width:min(440px,calc(100vw - 40px));aspect-ratio:1606 / 924;border:1px solid #e2e8f0;border-radius:6px;background:white;box-shadow:0 0 4px #00000014,0 0 1px #00000014,0 6px 8px #0000000f}.sitemap-restore{position:fixed;z-index:10;left:44px;bottom:32px;display:grid;place-items:center;width:36px;height:36px;padding:0;border:0;border-radius:10px;color:#020617;background:#f1f5f9;cursor:pointer}.sitemap-restore svg{width:20px;height:20px}@media(max-width:900px){.goal-grid,.recommendation-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.detail-overview{grid-template-columns:1fr}.dates{flex-wrap:wrap}.viz-top .segmented{position:static;transform:none}}@media(max-width:600px){.os-sidebar{display:none}.content{padding:12px}.goal-grid,.recommendation-grid{grid-template-columns:1fr}.viz-toggles{gap:4px;flex-wrap:wrap}.toolbar{flex-wrap:wrap}.viz-top{flex-wrap:wrap}.viz-top .updated{margin-left:auto}.segmented button{font-size:12px}.sitemap-overlay{left:12px;bottom:12px}}
+
+/* Typography from the Olympus screen designs. */
+@font-face{font-family:Lato;src:url('assets/goals/lato-400.ttf') format('truetype');font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:Lato;src:url('assets/goals/lato-700.ttf') format('truetype');font-style:normal;font-weight:700;font-display:swap}
+@font-face{font-family:Inter;src:url('assets/goals/inter-600.ttf') format('truetype');font-style:normal;font-weight:600;font-display:swap}
+.os-header strong{font-family:Inter,Arial,sans-serif;font-weight:600}
+.landing h1,.landing h2{font-weight:700;line-height:16px}
+.recommendations h2{font-weight:400;line-height:16px}
+.segmented button,.progress-heading,.updated{font-weight:500}
+.primary-button{font-weight:400}
+.progress-heading strong{font-weight:700;letter-spacing:-.6px}
+.metrics small{font-weight:600}
+.dates{font-size:14px;font-weight:500;line-height:20px}
+.dates span span{font-weight:400}
+.viz>span,.recommendation-placeholder{color:#000}
+/* The active navigation icon uses the Olympus sidebar accent. */
+.rail-button[aria-label="Intelligence"] img{filter:brightness(0) invert(1)}
+.rail-button[aria-label="Goals"].selected img{filter:brightness(0) saturate(100%) invert(16%) sepia(90%) saturate(3227%) hue-rotate(260deg) brightness(78%)}
+.related-toolbar{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:0 0 16px}.related-toolbar .rec-view{margin-left:16px}.rec-status button{display:flex;align-items:center;gap:4px}.rec-status .count{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:2px 4px;border-radius:9999px;background:#fff;color:#020617;font-size:12px;line-height:16px}.rec-status button.active .count{background:var(--primary);color:#fff}.related-toolbar .tool-group{flex:none}#rec-search{width:200px;padding:5px 8px;border:1px solid var(--border);border-radius:6px}@media(max-width:600px){.related-toolbar{gap:8px}.related-toolbar .rec-view{margin-left:0}}
+/* Goal card progress follows the updated Olympus layout. */
+.progress-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;min-height:34px;margin-top:8px;padding-bottom:2px}
+.progress-stat{display:flex;align-items:baseline;gap:4px;min-width:0}
+.progress-heading .goal-target{font-size:16px;line-height:16px;letter-spacing:0}
+.progress-row{margin-top:4px}
+.forecast{margin-top:4px}
+
+/* Recommendation cards and responsive statistics. */
+.recommendation-card{display:block;color:inherit;text-decoration:none;container-type:inline-size;min-width:0;padding:16px;border:1px solid var(--border);border-radius:16px;background:rgba(255,255,255,.7)}
+.rec-card-header{display:flex;align-items:center;gap:8px;min-width:0}
+.rec-card-header>strong{flex:1;min-width:0;font-size:12px;line-height:16px}
+.rec-card-icon{display:grid;place-items:center;flex:none;width:32px;height:32px;border:.5px solid #cbd5e1;border-radius:6px;background:var(--secondary)}
+.rec-card-icon img,.rec-trend img{display:block;width:16px;height:16px}
+.rec-card-status,.rec-match{flex:none;padding:2px 8px;border:1px solid var(--border);border-radius:10px;background:#dcfce7;color:#15803d;font-size:12px;line-height:16px}
+.rec-card-status.available{background:#dbeafe;color:#1d4ed8}
+.rec-card-description{margin:16px 0;line-height:20px}
+.rec-metrics{display:flex;align-items:stretch;gap:8px;min-width:0}
+.rec-metric{display:flex;flex:1 1 0;min-width:0;min-height:74px;flex-direction:column;justify-content:center;gap:2px;overflow:hidden;padding:8px;border:1px solid var(--border);border-radius:6px;background:#f8fafc}
+.rec-metric-label{height:16px;overflow:hidden;color:var(--muted);font-size:12px;line-height:12px;white-space:nowrap}
+.rec-metric strong{font-size:20px;line-height:20px;letter-spacing:-.6px;white-space:nowrap}
+.rec-trend{display:flex;align-items:center;gap:4px;height:16px;color:#22c55e;font-size:12px;line-height:12px;white-space:nowrap}
+.rec-trend.negative{color:#ef4444}
+.rec-more{display:none;align-self:center;flex:none;color:var(--muted);font-size:20px;font-weight:700;line-height:20px}
+.rec-metric:nth-child(n+2){display:none}.rec-more-3{display:block}
+@container (min-width: 210px){.rec-metric:nth-child(2){display:flex}.rec-more-3{display:none}.rec-more-2{display:block}}
+@container (min-width: 310px){.rec-metric:nth-child(3){display:flex}.rec-more-2{display:none}.rec-more-1{display:block}}
+@container (min-width: 380px){.rec-metric:nth-child(4){display:flex}.rec-more-1{display:none}}
+.rec-match{display:inline-block;margin-top:16px}
+
+/* Goal cards use the Olympus statistics layout. */
+.goal-card{border:1px solid var(--border);background:rgba(255,255,255,.7)}
+.goal-card .goal-icon{border:.5px solid #cbd5e1}
+.goal-card .badge{border:1px solid var(--border);border-radius:10px;color:#15803d}
+.goal-card .progress-heading{margin-top:0;min-height:34px;padding-bottom:2px}
+.goal-card .progress-heading strong{line-height:20px}
+.goal-card .progress-heading .goal-target{line-height:16px}
+.goal-card .forecast{line-height:12px}
+.goal-card .card-description{height:65px;margin:12px 0 0}
+.goal-card .metrics{margin-top:8px}
+.goal-card .metrics div{display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:48px;padding:8px;border-radius:6px;background:#f8fafc}
+.goal-card .metrics small{font-weight:500;line-height:8px}
+
+/* Goal Detail overview follows the revised information and visualization layout. */
+.detail-overview{grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:16px;align-items:start}
+.detail-viz{height:345px}
+.detail-viz>span{text-align:left}
+.detail-viz .viz-top{justify-content:center;top:12px}
+.detail-viz .viz-top .segmented{position:static;transform:none}
+.goal-info{min-width:0;font-size:14px;line-height:20px}
+.goal-statuses{display:flex;gap:8px}
+.goal-statuses .badge{border:1px solid var(--border);color:#15803d}
+.goal-dates{display:flex;flex-direction:column;gap:4px;margin-top:20px}
+.goal-dates small{color:var(--muted);font-size:12px;line-height:12px}
+.goal-info p{margin:20px 0 0}
+.goal-info>.updated{display:block;margin-top:20px}
+.app-nav button.primary-button{border:0}
+@media(max-width:900px){.detail-overview{grid-template-columns:1fr}.detail-viz{height:300px}}
+
+.all-viz{height:330px}
+
+/* Olympus AppNav: centered section buttons between title and actions. */
+.app-nav.has-sections{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:24px;border-bottom:1px solid var(--border)}
+.has-sections .nav-title{min-width:0;gap:4px}
+.has-sections .nav-title>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.app-nav-tabs,.rec-detail-tabs{grid-column:2;display:flex;align-items:center;justify-content:center;gap:10px}
+.app-nav-tabs a,.rec-detail-tabs .segmented button{display:inline-flex;align-items:center;justify-content:center;height:28px;padding:0 10px;border:0;border-radius:8px;background:transparent;color:var(--foreground);font:400 12px/12px Lato,Arial,sans-serif;text-decoration:none;white-space:nowrap}
+.app-nav-tabs a.active,.rec-detail-tabs .segmented button.active{background:#2563eb;color:#fff;box-shadow:0 1px 2px rgba(26,26,26,.05)}
+.app-nav-tabs a:not(.active):hover,.rec-detail-tabs .segmented button:not(.active):hover{background:var(--secondary)}
+.rec-detail-tabs .segmented{gap:10px;padding:0;background:transparent}
+body[data-appearance="athena-dark"] .rec-detail-tabs .segmented{background:transparent}
+body[data-appearance="athena-dark"] .rec-detail-tabs .segmented button.active{background:#2563eb;color:#fff}
+.rec-landing-section{margin-top:0}
+@media(max-width:700px){.app-nav.has-sections{grid-template-columns:minmax(0,1fr);gap:8px}.app-nav-tabs,.rec-detail-tabs{grid-column:1;justify-content:flex-start;max-width:100%;overflow-x:auto}}
+
+/* Keep goal and recommendation cards within the requested width range. */
+.goal-grid,.recommendation-grid{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.goal-card,.recommendation-card{width:100%;min-width:300px;max-width:640px}

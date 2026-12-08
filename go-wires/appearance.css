@@ -1,0 +1,40 @@
+.appearance{position:fixed;right:0;bottom:70px;z-index:1100;display:flex;align-items:center;filter:drop-shadow(0 2px 4px rgba(0,0,0,.12));opacity:.5;transition:opacity .18s ease;font:14px/20px Inter,Lato,Arial,sans-serif}
+.appearance:hover,.appearance:focus-within,.appearance.is-open{opacity:1}
+.appearance-menu{display:flex;align-items:center;gap:24px;max-width:calc(100vw - 36px);overflow-x:auto;white-space:nowrap;margin:0;padding:10px 12px 10px 16px;border:1px solid #e2e8f0;border-right:0;border-radius:10px 0 0 10px;background:#fff;color:#020617}
+.appearance-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.appearance-row>span{color:#64748b;font-size:12px;font-weight:400}
+.appearance-options{display:flex;gap:2px}
+.appearance-options button{padding:5px 8px;border:0;border-radius:6px;background:transparent;color:#475569;font:inherit;cursor:pointer}
+.appearance-options button[aria-pressed=true]{background:#f1f5f9;color:#020617}
+.appearance-options button:disabled{opacity:.4;cursor:not-allowed}
+.appearance-trigger{display:grid;place-items:center;flex:none;width:36px;height:52px;padding:0;border:1px solid #e2e8f0;border-radius:10px 0 0 10px;background:#fff;cursor:pointer}
+.appearance.is-open .appearance-trigger{border-left:0;border-radius:0}
+.appearance-trigger img{width:16px;height:16px;transform:rotate(180deg)}
+.appearance.is-open .appearance-trigger img{transform:none}
+.appearance button:focus-visible{outline:2px solid #2563eb;outline-offset:2px}
+
+/* Olympus dark colors and the existing AthenaOS dark shell. */
+body[data-appearance="athena-dark"]{--foreground:#fafafa;--muted:#9ca3af;--primary:#fafafa;--secondary:#27272a;--border:rgba(255,255,255,.1);--card:rgba(23,23,23,.9);color:var(--foreground)}
+body[data-appearance="athena-dark"] .os-window{background:rgba(0,0,0,.8)}
+body[data-appearance="athena-dark"] .os-header{background:rgba(0,0,0,.4)}
+body[data-appearance="athena-dark"] .app-nav{background:#171717}
+body[data-appearance="athena-dark"] .primary-button{background:#1668dc;color:#fff}
+body[data-appearance="athena-dark"] .history img,body[data-appearance="athena-dark"] .icon-button img,body[data-appearance="athena-dark"] .tool-group img,body[data-appearance="athena-dark"] .view-toggle img,body[data-appearance="athena-dark"] .dates button img,body[data-appearance="athena-dark"] .goal-icon img,body[data-appearance="athena-dark"] .rec-card-icon img{filter:invert(1)}
+body[data-appearance="athena-dark"] .viz,body[data-appearance="athena-dark"] .content-placeholder{background:rgba(23,23,23,.8);border-color:#64748b;color:#fafafa}
+body[data-appearance="athena-dark"] .viz>span{color:#fafafa}
+body[data-appearance="athena-dark"] .segmented{background:#27272a}
+body[data-appearance="athena-dark"] .segmented button.active{background:#3f3f46;color:#fafafa}
+body[data-appearance="athena-dark"] .tool-group,body[data-appearance="athena-dark"] .tool-group button:disabled{background:#27272a}
+body[data-appearance="athena-dark"] .tool-group button{background:#171717}
+body[data-appearance="athena-dark"] .goal-card,body[data-appearance="athena-dark"] .recommendation-card{background:rgba(23,23,23,.9)}
+body[data-appearance="athena-dark"] .goal-card .metrics div,body[data-appearance="athena-dark"] .rec-metric{background:#0a0a0a}
+body[data-appearance="athena-dark"] .goal-card .goal-icon,body[data-appearance="athena-dark"] .rec-card-icon{background:#0f172a;border-color:#334155}
+body[data-appearance="athena-dark"] .progress-track{background:#27272a}
+body[data-appearance="athena-dark"] .badge,body[data-appearance="athena-dark"] .goal-card .badge,body[data-appearance="athena-dark"] .rec-card-status,body[data-appearance="athena-dark"] .rec-match{background:#14532d;color:#bbf7d0}
+body[data-appearance="athena-dark"] .rec-card-status.available{background:#1e3a8a;color:#bfdbfe}
+body[data-appearance="athena-dark"] .rec-status .count{background:#3f3f46;color:#fafafa}
+body[data-appearance="athena-dark"] .rec-status button.active .count{background:#fafafa;color:#171717}
+body[data-appearance="athena-dark"] .appearance-menu,body[data-appearance="athena-dark"] .appearance-trigger{background:#171717;border-color:rgba(255,255,255,.15);color:#fafafa}
+body[data-appearance="athena-dark"] .appearance-row>span,body[data-appearance="athena-dark"] .appearance-options button{color:#a1a1aa}
+body[data-appearance="athena-dark"] .appearance-options button[aria-pressed=true]{background:#27272a;color:#fafafa}
+body[data-appearance="athena-dark"] .appearance-trigger img{filter:invert(1)}
