@@ -92,6 +92,6 @@ body[data-appearance="athena-dark"] .rec-detail-tabs .segmented button.active{ba
 .rec-landing-section{margin-top:0}
 @media(max-width:700px){.app-nav.has-sections{grid-template-columns:minmax(0,1fr);gap:8px}.app-nav-tabs,.rec-detail-tabs{grid-column:1;justify-content:flex-start;max-width:100%;overflow-x:auto}}
 
-/* Columns grow toward 600px before the grid adds another column. */
+/* Columns grow toward 500px before the grid adds another column. */
 .goal-grid,.recommendation-grid{grid-template-columns:repeat(var(--card-columns,1),minmax(0,1fr))}
-.goal-card,.recommendation-card{width:100%;min-width:min(300px,100%);max-width:600px}
+.goal-card,.recommendation-card{width:100%;min-width:min(260px,100%);max-width:500px}

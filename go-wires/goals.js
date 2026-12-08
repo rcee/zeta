@@ -21,8 +21,8 @@ const updateCardColumns = grid => {
   const width = grid.clientWidth;
   const gap = parseFloat(getComputedStyle(grid).columnGap) || 0;
   const visibleCards = grid.querySelectorAll(':scope > :not([hidden])').length;
-  const desired = Math.ceil((width + gap) / (600 + gap));
-  const fitting = Math.floor((width + gap) / (300 + gap));
+  const desired = Math.ceil((width + gap) / (500 + gap));
+  const fitting = Math.floor((width + gap) / (260 + gap));
   grid.style.setProperty('--card-columns', Math.max(1, Math.min(desired, fitting, visibleCards)));
 };
 const gridObserver = new ResizeObserver(entries => entries.forEach(({target}) => updateCardColumns(target)));
