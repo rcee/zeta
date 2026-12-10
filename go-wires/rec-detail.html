@@ -4,9 +4,9 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>G&amp;O Sitemap — Recommendation Detail</title>
-    <link rel="stylesheet" href="goals.css?v=26" />
+    <link rel="stylesheet" href="goals.css?v=40" />
     <link rel="stylesheet" href="placeholder-shell.css" />
-  <link rel="stylesheet" href="appearance.css?v=2"><link rel="stylesheet" href="rec-detail.css?v=34"></head>
+  <link rel="stylesheet" href="appearance.css?v=2"><link rel="stylesheet" href="rec-detail.css?v=41"><link rel="stylesheet" href="goal-card.css?v=15"></head>
   <body class="page-recommendation">
     <div class="wireframe">
       <aside class="rail" aria-label="Navigation placeholder">
@@ -32,7 +32,7 @@
           <div class="rec-detail-columns"><div class="rec-detail-main"><div class="rec-detail-status"><span class="rec-card-status available">Available</span></div>
           <section aria-labelledby="what-to-expect"><h2 id="what-to-expect">What To Expect</h2><p>Our predictive modeling indicates optimizing your <strong>mobile app enabled</strong> for the specified <strong>campaign</strong> will <strong>increase clicks, CPA, conversions</strong> and help you reach your <strong>performance</strong> goal more efficiently.</p><p>Please note that based on current data, all <strong>mobile app enabled</strong> were considered and additional optimizations would not make as significant an impact on <strong>clicks, CPA, conversions</strong> performance.</p><div class="forecast-grid" aria-label="Forecast KPIs"></div></section>
           <section aria-labelledby="why-this-works"><h2 id="why-this-works">Why This Works</h2><p>The models considered campaign budget, duration, targeting, which supply partners are allowed, the ad format, and/or the placement sizes in order to identify the features which have historically increase CPC when small, practical changes are made in similar setup scenarios.</p><p>Small, practical actions are typically things like loosening overly strict targeting, refining supply partners, shifting toward higher engagement formats and sizes, smoothing delivery, etc.</p><p>The goal is to improve the mix of where ads run and who sees what in order to increase CPC.</p><p>Since this campaign showed suboptimal click performance when evaluated across the account, it was compared to other campaigns using a model that calculates the average click performance so that outliers cancel each other out in order to recommend the next best action.</p><p>It returned lower click scores, indicating consistent underperformance versus peers and strong potential impact from optimizations.</p></section>
-          </div><aside class="related-goal" aria-labelledby="related-goal-title"><h2 id="related-goal-title">Related Goal</h2><div class="related-goal-card"></div></aside></div><span class="updated">Updated today</span></div>
+          <span class="updated">Updated today</span></div><aside class="related-goal" aria-labelledby="related-goal-title"><h2 id="related-goal-title">Related Goal</h2><div class="related-goal-card"></div></aside></div></div>
           <section class="activate-panel" id="rec-activate" aria-label="Activate recommendation" hidden>
             <nav class="activation-stepper" aria-label="Recommendation activation progress">
               <div class="activation-step current" aria-current="step"><button type="button" class="step-trigger" disabled><span class="step-indicator" aria-hidden="true"><span class="step-icon number-1"></span></span><span class="step-title">Configure Recommendation</span></button><span class="step-separator" aria-hidden="true"></span></div>
@@ -53,17 +53,7 @@
             <div class="activation-review" hidden>
               <p>Activate this recommendation with your selected settings. To review or change your selections, return to Configure Recommendation.</p>
               <div class="review-content">
-                <article class="recommendation-card review-card" aria-label="Recommendation summary">
-                  <div class="rec-card-header"><span class="rec-card-icon"><img src="assets/goals/phone.svg" alt=""></span><strong>Enable Mobile App delivery channel</strong><span class="rec-card-status available">Available</span></div>
-                  <p class="rec-card-description">Enable mobile app for this campaign to boost conversions and lower CPA, improving revenue efficiency.</p>
-                  <div class="review-metrics" aria-label="Recommendation metrics">
-                    <div class="rec-metric"><span class="rec-metric-label">CPC</span><strong>$5.47</strong><span class="rec-trend"><img src="assets/goals/trend-down.svg" alt="">13.54%</span></div>
-                    <div class="rec-metric"><span class="rec-metric-label">CPA</span><strong>$1.19K</strong><span class="rec-trend"><img src="assets/goals/trend-up.svg" alt="">1.82%</span></div>
-                    <div class="rec-metric"><span class="rec-metric-label">Clicks</span><strong>158.62</strong><span class="rec-trend"><img src="assets/goals/trend-down.svg" alt="">17.15%</span></div>
-                    <div class="review-more">+1</div>
-                  </div>
-                  <div class="review-summary"><div><span>Goal Match</span><strong>Direct</strong></div><div><span>Confidence</span><strong>93%</strong></div></div>
-                </article>
+                <div class="review-card-slot"></div>
                 <dl class="review-settings"><div><dt>Your Settings</dt><dd>Recommended</dd></div><div><dt>Start date</dt><dd>[today’s date]</dd></div><div><dt>End date</dt><dd>[Campaign end date]</dd></div></dl>
               </div>
             </div>
@@ -73,8 +63,10 @@
     </div>
     <iframe class="sitemap-overlay" src="sitemap.html?overlay=1&amp;v=2" title="Site map navigation"></iframe>
     <script src="placeholder-shell.js?v=6"></script>
-    <script src="goal-card.js?v=2"></script>
-    <script src="rec-detail.js?v=16"></script>
+    <script src="goal-card.js?v=17"></script>
+    <script src="recommendation-card.js?v=17"></script>
+    <script src="rec-detail.js?v=19"></script>
+    <script src="recommendation-layout.js?v=1"></script>
     <script src="overlay.js?v=2"></script>
   <script src="appearance.js?v=2"></script></body>
 </html>
