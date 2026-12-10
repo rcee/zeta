@@ -46,15 +46,15 @@ if (isRecommendations || document.body.dataset.page === 'detail') {
   const add = bar.querySelector('.rec-filter-add');
   const chips = bar.querySelector('.rec-filter-chips');
   const categories = {
-    status: { label: 'Status', options: [['all','All',50],['active','Active',8],['available','Available to Activate',26],['planned','In Planning',7],['testing','In Testing',7],['tested','Tested',2],['completed','Complete',7]] },
+    status: { label: 'Status', options: [['all','All',50],['active','Active',8],['available','Available to Activate',26],['planned','In Planning',7],['testing','In Testing',7],['tested','Tested',2],['invalid','Invalid',0],['completed','Complete',7]] },
     goal: { label: 'Goals', options: [['all','All',52],['Increase Engagement','Increase Engagement'],['Increase Revenue','Increase Revenue'],['Increase Cost Efficiency','Increase Cost Efficiency'],['None','Non-Goal Related']] },
     type: { label: 'Type', options: ['All','Subject Line','Churn','Creative','Ad Type','Viewability','Audience','Location','Other','LTV','Send Time','Delivery Channel','SSP','Brand Safety','Budget'].map(label => [label === 'All' ? 'all' : label, label]) }
   };
   const baselineCards = [...document.querySelectorAll('.recommendation-grid .recommendation-card')];
   categories.goal.options.forEach(option => { if (option[0] !== 'all') option[2] = baselineCards.filter(card => (card.querySelector('.rec-header-goal')?.textContent.trim() || 'None') === option[0]).length; });
-  const currentStatuses = ['active', 'available', 'planned', 'testing', 'tested'];
+  const currentStatuses = ['active', 'available', 'planned', 'testing', 'tested', 'invalid'];
   const enabled = new Set(['status', 'goal', 'type']);
-  const applied = { status: new Set(['active', 'available', 'planned', 'testing', 'tested']), goal: new Set(document.body.dataset.page === 'detail' ? ['Increase Engagement'] : []), type: new Set() };
+  const applied = { status: new Set(['active', 'available', 'planned', 'testing', 'tested', 'invalid']), goal: new Set(document.body.dataset.page === 'detail' ? ['Increase Engagement'] : []), type: new Set() };
   const allCards = [...document.querySelectorAll('.recommendation-grid .recommendation-card')];
   const statusOf = card => card.dataset.status === 'activated' ? 'active' : card.dataset.status;
   const goalOf = card => card.querySelector('.rec-header-goal')?.textContent.trim() || 'None';
