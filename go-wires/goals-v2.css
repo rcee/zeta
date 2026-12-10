@@ -178,6 +178,19 @@ body[data-appearance="athena-dark"] .rec-filter-menu input[type="checkbox"]:chec
 
 .detail-viz .goal-info{align-self:start;padding:8px;background:var(--primary-foreground,#fff);border-radius:4px}body[data-appearance="athena-dark"] .detail-viz .goal-info{background:var(--primary-foreground,#171717)}
 
+/* Goal information uses the same row treatment as Recommendation Detail. */
+@font-face{font-family:GoalInfoLato;src:url('assets/goals/lato-500.ttf') format('truetype');font-style:normal;font-weight:500;font-display:swap}
+.detail-overview{display:grid;grid-template-columns:300px minmax(0,1fr);gap:32px;align-items:start}
+.goal-info{min-width:0}
+.goal-info-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;border-bottom:1px solid var(--border)}
+.goal-info-row:last-child{border-bottom:0}
+.content .goal-info-row h2{margin:0;font:500 14px/14px GoalInfoLato,Lato,Arial,sans-serif}
+.goal-info-row>span{font-size:12px;line-height:16px;color:var(--secondary-foreground,var(--foreground))}
+.goal-statuses{align-items:center}
+.detail-viz{display:flex;min-width:0;min-height:345px;padding:24px}
+.detail-viz-content{position:relative;inset:auto;width:100%;min-height:295px;pointer-events:auto}
+@media(max-width:900px){.detail-overview{grid-template-columns:minmax(0,1fr);gap:24px}.goal-info{width:100%;max-width:300px}.detail-viz-content{min-height:240px}}
+
 @font-face{font-family:GoalHeadingLato;src:url('assets/goals/lato-600.ttf') format('truetype');font-style:normal;font-weight:600;font-display:swap}
 body[data-page="detail"] .recommendations h2{font-family:GoalHeadingLato,Lato,Arial,sans-serif;font-weight:600}
 
