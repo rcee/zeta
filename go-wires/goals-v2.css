@@ -180,7 +180,7 @@ body[data-appearance="athena-dark"] .rec-filter-menu input[type="checkbox"]:chec
 
 /* Goal information uses the same row treatment as Recommendation Detail. */
 @font-face{font-family:GoalInfoLato;src:url('assets/goals/lato-500.ttf') format('truetype');font-style:normal;font-weight:500;font-display:swap}
-.detail-overview{display:grid;grid-template-columns:300px minmax(0,1fr);gap:32px;align-items:start}
+.detail-overview{display:grid;grid-template-columns:300px minmax(0,1fr);gap:16px;align-items:start}
 .goal-info{min-width:0}
 .goal-info-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;border-bottom:1px solid var(--border)}
 .goal-info-row:last-child{border-bottom:0}
