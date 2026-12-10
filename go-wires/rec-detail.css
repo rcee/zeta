@@ -119,9 +119,11 @@ body[data-appearance="athena-dark"] .activate-toggle img{filter:invert(1)}
 
 /* Recommendation overview layout from the reference. */
 .rec-detail-columns{grid-template-columns:minmax(0,321px) minmax(0,760px);gap:32px;width:100%;max-width:1113px;margin:0 auto}
-.rec-detail-side{min-width:0;padding-top:24px}
+.rec-detail-side{min-width:0;padding-top:0}
 .rec-detail-meta{display:flex;flex-direction:column}
 .rec-detail-meta-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;border-bottom:1px solid var(--border)}
+.rec-detail-meta-row .updated{color:var(--secondary-foreground,var(--foreground))}
+.rec-detail-main section>p{color:var(--secondary-foreground,var(--foreground))}
 .rec-detail-content #rec-overview .rec-detail-meta-row h2{margin:0}
 .rec-detail-side .related-goal{padding-top:16px}
 .rec-detail-main{gap:24px;padding:24px;border-radius:16px;background:rgba(255,255,255,.7)}
@@ -139,3 +141,5 @@ body[data-appearance="athena-dark"] .rec-detail-main{background:rgba(23,23,23,.9
 @media(max-width:650px){.forecast-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 .rec-detail-content #rec-overview h2,.rec-detail-content .related-goal h2{font-family:KPI-Lato,Lato,Arial,sans-serif;font-size:16px;font-weight:600;line-height:16px}
+.rec-detail-content #rec-overview .rec-detail-side h2{font-size:14px;font-weight:500;line-height:14px}
+.rec-detail-content #rec-overview .related-goal h2{margin-bottom:16px}
