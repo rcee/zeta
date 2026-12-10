@@ -2,7 +2,7 @@
 .page-recommendation .rec-detail-content{display:block;padding:16px;min-width:0;font-size:14px;line-height:20px}
 .rec-detail-panel{display:flex;flex-direction:column;gap:20px;min-width:0}
 .rec-detail-columns{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,2fr);align-items:start;gap:64px}
-.rec-detail-main{display:flex;min-width:0;flex-direction:column;gap:20px}
+.rec-detail-main{display:flex;min-width:0;width:100%;max-width:760px;justify-self:center;flex-direction:column;gap:20px}
 .related-goal{min-width:0;padding-top:40px}
 .rec-detail-content .related-goal h2{font-size:14px;line-height:14px;margin:0 0 12px}
 .related-goal .goal-card{width:100%}
@@ -118,7 +118,9 @@ body[data-appearance="athena-dark"] .activate-toggle:hover{background:#27272a}
 body[data-appearance="athena-dark"] .activate-toggle img{filter:invert(1)}
 
 /* Recommendation overview layout from the reference. */
-.rec-detail-columns{grid-template-columns:minmax(0,1fr) 321px;gap:32px}
+.rec-detail-columns{grid-template-columns:minmax(0,1fr) minmax(0,760px) minmax(0,1fr);gap:32px}
+.rec-detail-meta{display:flex;flex-direction:column;gap:24px;justify-self:end;min-width:0;padding-top:24px}
+.rec-detail-columns>.related-goal{width:100%;max-width:321px;padding-top:24px}
 .rec-detail-main{gap:24px;padding:24px;border-radius:16px;background:rgba(255,255,255,.7)}
 .related-goal{padding-top:0}.rec-detail-content .related-goal h2{margin:0 0 8px}
 .rec-detail-content #rec-overview h2{font:600 14px/14px KPI-Lato,Lato,Arial,sans-serif;margin:0 0 8px}
@@ -126,7 +128,7 @@ body[data-appearance="athena-dark"] .activate-toggle img{filter:invert(1)}
 .forecast-card{gap:16px;background:#fff}.forecast-card h3{padding:0;font-weight:700}.forecast-next{display:flex;flex-direction:column;gap:4px}.forecast-next-row{display:flex;align-items:center;gap:8px}.forecast-next .forecast-label{height:auto}.forecast-trend{height:20px;padding:0 6px;border:1px solid #d9f7be;border-radius:4px;background:#f6ffed}
 .rec-detail-content .related-goal .goal-card{max-width:none}.rec-detail-content .related-goal .metrics{margin-top:8px}
 body[data-appearance="athena-dark"] .rec-detail-main{background:rgba(23,23,23,.9)}body[data-appearance="athena-dark"] .forecast-card{background:#171717}body[data-appearance="athena-dark"] .forecast-trend{background:#14532d;border-color:#166534}
-@media(max-width:1050px){.rec-detail-columns{grid-template-columns:1fr;gap:24px}.related-goal{max-width:400px}}
+@media(max-width:1050px){.rec-detail-columns{grid-template-columns:minmax(0,1fr);gap:24px}.rec-detail-meta{width:100%;max-width:760px;justify-self:center;flex-direction:row;padding-top:0}.rec-detail-columns>.related-goal{width:100%;max-width:760px;justify-self:center;padding-top:0}}
 
 .forecast-next-row{flex-wrap:wrap}.forecast-trend{flex:none}
 
