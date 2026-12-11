@@ -23,8 +23,8 @@ const mixedRecommendationCards = () => {
   const goals = ['Increase Engagement', 'Increase Cost Efficiency', 'Increase Revenue'];
   return cards.map((item, i) => { seed = (seed * 16807) % 2147483647; return window.sampleRecommendationCard({ ...item, goalDescription: noGoal.has(i) ? '' : goals[seed % goals.length] }, i); }).join('');
 };
-const detail = `<div class="content detail"><div class="detail-overview"><aside class="goal-info" aria-label="Goal information"><div class="goal-info-row"><h2>Status</h2><div class="goal-statuses"><span class="badge">Active</span><span class="badge">On Track</span></div></div><div class="goal-info-row"><h2>Time Remaining</h2><span>30 Days</span></div><div class="goal-info-row"><h2>Last Update</h2><span>Updated today</span></div></aside><section class="viz detail-viz" aria-label="Goal visualization"><div class="detail-viz-content"><div class="viz-top">${segmented('Goal visualization',['Goal Progress','Influenced Metrics'])}</div><span>Visualizations<br>(goal metrics, target, forecast)</span></div></section></div><section class="recommendations rec-landing-section"><h2>Related Recommendations</h2>${recommendationLandingToolbar()}<div class="recommendation-grid">${window.recommendationCard(null, 0, 1)}${mixedRecommendationCards()}</div></section></div>`;
-const recommendationsLanding = isRecommendations ? `<div class="content landing"><section class="viz rec-intro-placeholder"><span>Placeholder. Use this area to communicate the purpose and benefits of Recommendations and how to use them to achieve your goals.</span></section><section class="goals-section rec-landing-section"><h2>Browse Recommendations</h2>${recommendationLandingToolbar()}<div class="recommendation-grid">${window.recommendationCard(null, 0, 1)}${mixedRecommendationCards()}</div></section></div>` : '';
+const detail = `<div class="content detail"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="g-and-o-landing.html">Goals &amp; Outcomes</a><img src="assets/goals/breadcrumb-chevron.svg" alt=""><a href="goals-landing.html">All Goals</a><img src="assets/goals/breadcrumb-chevron.svg" alt=""><span aria-current="page">Increase Engagement</span></nav><div class="detail-overview olympus-grid"><aside class="goal-info" aria-label="Goal information"><div class="goal-info-row"><h2>Goal Status</h2><div class="goal-statuses"><span class="badge">Active</span><span class="badge">On Track</span></div></div><div class="goal-info-row"><h2>Time Remaining</h2><span>30 Days</span></div><div class="goal-info-row"><h2>Last Update</h2><span>Updated today</span></div></aside><section class="viz detail-viz" aria-label="Goal visualization"><div class="detail-viz-content"><div class="viz-top">${segmented('Goal visualization',['Goal Progress','Influenced Metrics'])}</div><span>Visualizations<br>(goal metrics, target, forecast)</span></div></section></div><section class="recommendations rec-landing-section"><h2>Related Recommendations</h2>${recommendationLandingToolbar()}<div class="recommendation-grid olympus-grid">${window.recommendationCard(null, 0, 1)}${mixedRecommendationCards()}</div></section></div>`;
+const recommendationsLanding = isRecommendations ? `<div class="content landing olympus-grid"><section class="viz rec-intro-placeholder olympus-grid-full"><span>Placeholder. Use this area to communicate the purpose and benefits of Recommendations and how to use them to achieve your goals.</span></section><section class="goals-section rec-landing-section olympus-grid-full"><h2>Browse Recommendations</h2>${recommendationLandingToolbar()}<div class="recommendation-grid olympus-grid">${window.recommendationCard(null, 0, 1)}${mixedRecommendationCards()}</div></section></div>` : '';
 document.querySelector('#app').innerHTML = `<div class="os-shell"><aside class="os-sidebar"><img class="os-logo" src="${asset('athena')}" alt="Athena"><nav class="os-rail" aria-label="Athena navigation">${rail}</nav><img class="os-avatar" src="assets/goals/avatar.png" alt="Account"></aside><div class="os-window"><header class="os-header"><strong>Goals &amp; Outcomes</strong><button class="icon-button" type="button" aria-label="Open side panel">${icon('panel')}</button></header><div class="app-nav ${isRecommendations?'has-sections':''}"><div class="nav-title"><button class="history" type="button" aria-label="Back">${icon('back')}</button><button class="history" type="button" aria-label="Forward" disabled>${icon('forward')}</button><span>${isRecommendations?'Recommendations':document.body.dataset.page==='landing'?'All Goals':'Increase Engagement'}</span></div>${isRecommendations?'<nav class="app-nav-tabs" aria-label="Recommendations views"><a class="active" href="recs-landing.html" aria-current="page">Browse</a><a href="manage-all-recs.html">Manage</a></nav>':document.body.dataset.page==='landing'?'<a class="primary-button" href="create-goal.html">Add Goal</a>':'<button type="button" class="primary-button">Manage Goal</button>'}</div><main class="os-content">${isRecommendations?recommendationsLanding:document.body.dataset.page==='landing'?landing:detail}</main></div></div>`;
 document.querySelector('.app-nav [aria-label="Back"]').addEventListener('click', () => window.history.back());
 const cardGrids = document.querySelectorAll('.goal-grid, .recommendation-grid');
@@ -34,7 +34,11 @@ const updateCardColumns = grid => {
   const visibleCards = grid.querySelectorAll(':scope > :not([hidden])').length;
   const desired = Math.ceil((width + gap) / (500 + gap));
   const fitting = Math.floor((width + gap) / (260 + gap));
-  grid.style.setProperty('--card-columns', Math.max(1, Math.min(desired, fitting, visibleCards)));
+  const columns = Math.max(1, Math.min(desired, fitting, visibleCards));
+  grid.style.setProperty('--card-columns', columns);
+  if (grid.classList.contains('olympus-grid')) {
+    grid.style.setProperty('--olympus-column-span', 12 / Math.min(columns, 4));
+  }
 };
 const gridObserver = new ResizeObserver(entries => entries.forEach(({target}) => updateCardColumns(target)));
 cardGrids.forEach(grid => { updateCardColumns(grid); gridObserver.observe(grid); });
@@ -106,7 +110,10 @@ if (isRecommendations || document.body.dataset.page === 'detail') {
         if (key === 'status') {
           const current = others.filter(input => input.value !== 'completed');
           if (event.target === all) current.forEach(input => { input.checked = all.checked; });
-          else all.checked = current.every(input => input.checked);
+          else if (all.checked && !event.target.checked) {
+            others.forEach(input => { input.checked = input === event.target; });
+            all.checked = false;
+          } else all.checked = current.every(input => input.checked);
           updateAllState();
           return;
         }

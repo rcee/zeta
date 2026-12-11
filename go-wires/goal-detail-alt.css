@@ -1,0 +1,15 @@
+.alt-goal-parent {
+  color: var(--muted);
+  font-weight: 400;
+  text-decoration: none;
+  white-space: nowrap;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.alt-goal-parent:hover { text-decoration: underline; }
+.alt-goal-chevron { display: block; flex: none; width: 16px; height: 16px; background: var(--muted); mask: url('assets/goals/forward.svg') center / 16px 16px no-repeat; }
+.os-header strong { display: flex; align-items: center; gap: 4px; min-width: 0; }
+.alt-header-title { flex: none; white-space: nowrap; }
+.app-nav .primary-button { flex: none; white-space: nowrap; }

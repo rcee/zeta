@@ -38,3 +38,6 @@ body[data-appearance="athena-dark"] .appearance-menu,body[data-appearance="athen
 body[data-appearance="athena-dark"] .appearance-row>span,body[data-appearance="athena-dark"] .appearance-options button{color:#a1a1aa}
 body[data-appearance="athena-dark"] .appearance-options button[aria-pressed=true]{background:#27272a;color:#fafafa}
 body[data-appearance="athena-dark"] .appearance-trigger img{filter:invert(1)}
+
+body[data-appearance="athena-dark"] .rec-card-footer{--warning-ring:#93370d;background:var(--custom-bg-muted-50,rgba(39,39,42,.5))}
+body[data-appearance="athena-dark"] .rec-card-footer .rec-match,body[data-appearance="athena-dark"] .rec-card-footer .rec-match.confidence-yellow{background:transparent;color:var(--secondary-foreground,var(--foreground))}

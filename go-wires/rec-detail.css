@@ -122,7 +122,7 @@ body[data-appearance="athena-dark"] .activate-toggle img{filter:invert(1)}
 .rec-detail-side{min-width:0;padding-top:0}
 .rec-detail-meta{display:flex;flex-direction:column}
 .rec-detail-meta-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;border-bottom:1px solid var(--border)}
-.rec-detail-meta-row .updated{color:var(--secondary-foreground,var(--foreground))}
+.rec-detail-meta-row .updated{color:var(--secondary-foreground,var(--foreground));font-family:KPI-Lato,Lato,Arial,sans-serif;font-weight:600}
 .rec-detail-main section>p{color:var(--secondary-foreground,var(--foreground))}
 .rec-detail-content #rec-overview .rec-detail-meta-row h2{margin:0}
 .rec-detail-side .related-goal{padding-top:16px}
@@ -142,4 +142,39 @@ body[data-appearance="athena-dark"] .rec-detail-main{background:rgba(23,23,23,.9
 
 .rec-detail-content #rec-overview h2,.rec-detail-content .related-goal h2{font-family:KPI-Lato,Lato,Arial,sans-serif;font-size:16px;font-weight:600;line-height:16px}
 .rec-detail-content #rec-overview .rec-detail-side h2{font-size:14px;font-weight:500;line-height:14px}
-.rec-detail-content #rec-overview .related-goal h2{margin-bottom:16px}
+.rec-detail-content #rec-overview .rec-detail-meta-row h2{font-size:12px}
+.rec-detail-content #rec-overview .related-goal h2{font-size:12px}
+.rec-detail-content #rec-overview .rec-detail-side h2{color:var(--foreground);font-family:Lato,Arial,sans-serif;font-weight:400}
+.rec-detail-content #rec-overview .related-goal h2{margin-bottom:8px}
+.related-goal-card { min-width: 0; }
+
+/* Place the page regions on the shared Olympus grid. */
+.page-recommendation .rec-detail-columns.olympus-grid {
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 16px;
+  /* Eight tracks plus seven gutters reach 760px at this group width. */
+  max-width: calc((760px - 7 * 16px) * 3 / 2 + 11 * 16px);
+  margin: 0 auto;
+}
+.rec-detail-columns > .rec-detail-side { grid-column: 9 / -1; grid-row: 1; }
+.rec-detail-columns > .rec-detail-main { grid-column: 1 / span 8; grid-row: 1; max-width: none; justify-self: start; }
+.activate-panel.olympus-grid > * { grid-column: 1 / -1; min-width: 0; }
+@media (max-width: 1050px) {
+  .rec-detail-columns > .rec-detail-side,
+  .rec-detail-columns > .rec-detail-main { grid-column: 1 / -1; }
+  .rec-detail-columns > .rec-detail-side { grid-row: 2; }
+  .page-recommendation .rec-detail-columns.olympus-grid { max-width: 760px; row-gap: 24px; }
+}
+
+/* KPI card composition from the Recommendation design. */
+.forecast-card { gap: 0; padding: 15px; border-radius: 14px; }
+.forecast-header { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.forecast-thumbnail { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border: .5px solid #86efac; border-radius: 6px; background: #dcfce7; }
+.forecast-thumbnail img { display: block; filter: brightness(0) saturate(100%) invert(37%) sepia(69%) saturate(695%) hue-rotate(89deg) brightness(92%) contrast(93%); }
+.forecast-card h3 { padding: 0; font: 500 14px/14px KPI-Lato,Lato,Arial,sans-serif; color: var(--foreground); }
+.forecast-content { display: flex; flex-direction: column; gap: 12px; min-width: 0; padding-top: 16px; }
+.forecast-current, .forecast-next { display: flex; flex-direction: column; gap: 2px; }
+.forecast-label, .forecast-next .forecast-label { height: auto; font: 500 12px/12px KPI-Lato,Lato,Arial,sans-serif; }
+.forecast-label, .forecast-next .forecast-label { min-height: 16px; }
+.forecast-trend { height: 16px; padding: 0; border: 0; border-radius: 0; background: transparent; color: var(--kpi-approved); font: 500 12px/12px KPI-Lato,Lato,Arial,sans-serif; }
+body[data-appearance="athena-dark"] .forecast-trend { background: transparent; border: 0; }

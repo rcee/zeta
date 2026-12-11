@@ -1,1 +1,14 @@
 .placeholder-screen{display:flex}.placeholder-content{display:flex;flex:1;flex-direction:column;gap:24px;padding:16px}.content-placeholder{flex:1;min-height:140px;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;color:#000;background:rgba(255,255,255,.7);border:1px dashed #aab9ca;border-radius:16px;font:400 14px/20px Lato,Arial,sans-serif}@media(max-width:600px){.placeholder-content{padding:12px;gap:16px}}
+
+/* Opted-in placeholder pages use the shared 12-column layout. */
+.placeholder-content.olympus-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-auto-rows: minmax(140px, 1fr);
+  column-gap: 16px;
+  row-gap: 24px;
+}
+.placeholder-content.olympus-grid > * { grid-column: 1 / -1; }
+@media (max-width: 600px) {
+  .placeholder-content.olympus-grid { row-gap: 16px; }
+}

@@ -1,0 +1,45 @@
+/* Olympus OS-Shell: AthenaOS / AppNav layout. */
+.os-window {
+  border-radius: var(--radius, 16px);
+  background: rgba(255, 255, 255, .8);
+}
+
+.os-header {
+  background: rgba(255, 255, 255, .6);
+}
+
+.os-header strong {
+  font-family: Lato, Arial, sans-serif;
+  font-weight: 600;
+  line-height: 24px;
+}
+
+.app-nav {
+  flex-shrink: 0;
+  border-bottom: 1px solid var(--border);
+  background: rgba(255, 255, 255, .6);
+}
+
+.nav-title {
+  min-width: 0;
+}
+
+.nav-title > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.os-header .icon-button {
+  border-radius: 6px;
+}
+
+.os-header .icon-button:hover {
+  background: var(--secondary);
+}
+
+body[data-appearance="athena-dark"] .os-header,
+body[data-appearance="athena-dark"] .app-nav {
+  background: rgba(0, 0, 0, .6);
+}

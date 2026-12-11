@@ -1,14 +1,16 @@
 (() => {
   const metrics = [
-    { title: 'Opens', current: '4.02M', forecast: '4.02M', trend: '0.11%' },
-    { title: 'Clicks', current: '53.41K', forecast: '54.02K', trend: '1.14%' },
-    { title: 'Open Rate', current: '39.74', forecast: '39.79', unit: '%', trend: '0.11%' },
+    { title: 'Opens', icon: 'mail-open', current: '4.02M', forecast: '4.02M', trend: '0.11%' },
+    { title: 'Clicks', icon: 'mouse-pointer-click', current: '53.41K', forecast: '54.02K', trend: '1.14%' },
+    { title: 'Open Rate', icon: 'eye', current: '39.74', forecast: '39.79', unit: '%', trend: '0.11%' },
   ];
   const value = (number, unit) => `${number}${unit ? `<span class="forecast-unit">${unit}</span>` : ''}`;
-  document.querySelector('.forecast-grid').innerHTML = metrics.map(metric => `<article class="forecast-card"><h3>${metric.title}</h3><div class="forecast-current"><div class="forecast-value">${value(metric.current, metric.unit)}</div><div class="forecast-label">Current</div></div><div class="forecast-divider"><img src="assets/goals/kpi-arrow-down.svg" alt=""></div><div class="forecast-next"><div class="forecast-next-row"><div class="forecast-value forecast-value-next">${value(metric.forecast, metric.unit)}</div><div class="forecast-trend"><img src="assets/goals/kpi-arrow-up.svg" alt=""><span>${metric.trend}</span></div></div><div class="forecast-label">Forecasted</div></div></article>`).join('');
+  document.querySelector('.forecast-grid').innerHTML = metrics.map(metric => `<article class="forecast-card"><div class="forecast-header"><span class="forecast-thumbnail"><img src="assets/goals/${metric.icon}.svg" alt=""></span><h3>${metric.title}</h3></div><div class="forecast-content"><div class="forecast-current"><div class="forecast-label">Current</div><div class="forecast-value">${value(metric.current, metric.unit)}</div></div><div class="forecast-divider"><img src="assets/goals/kpi-arrow-down.svg" alt=""></div><div class="forecast-next"><div class="forecast-label">Forecast</div><div class="forecast-value forecast-value-next">${value(metric.forecast, metric.unit)}</div><div class="forecast-trend"><img src="assets/goals/kpi-arrow-up.svg" alt=""><span>${metric.trend}</span></div></div></div></article>`).join('');
   document.querySelector('.review-card-slot').outerHTML = window.recommendationCard(null, 0, 0, { summary: true });
   const relatedGoal = document.querySelector('.related-goal-card');
   relatedGoal.innerHTML = window.goalCard();
+  const columns = document.querySelector('.rec-detail-columns');
+  columns.prepend(columns.querySelector('.rec-detail-main'));
   document.querySelector('.app-nav').classList.add('has-sections');
   document.querySelector('.app-nav').append(document.querySelector('.rec-detail-tabs'));
   const continueButton = document.createElement('button');

@@ -1,0 +1,19 @@
+/* Opt-in page layout foundation; pages adopt it as they are reviewed. */
+.olympus-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 16px;
+}
+
+.olympus-grid-full {
+  grid-column: 1 / -1;
+}
+
+.olympus-grid > .olympus-grid-span {
+  grid-column: span var(--olympus-column-span, 12);
+  min-width: 0;
+}
+
+body[data-page="landing"] .goal-grid.olympus-grid {
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+}
