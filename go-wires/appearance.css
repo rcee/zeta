@@ -41,3 +41,8 @@ body[data-appearance="athena-dark"] .appearance-trigger img{filter:invert(1)}
 
 body[data-appearance="athena-dark"] .rec-card-footer{--warning-ring:#93370d;background:var(--custom-bg-muted-50,rgba(39,39,42,.5))}
 body[data-appearance="athena-dark"] .rec-card-footer .rec-match,body[data-appearance="athena-dark"] .rec-card-footer .rec-match.confidence-yellow{background:transparent;color:var(--secondary-foreground,var(--foreground))}
+
+/* Olympus dark surface for outcome scorecards. */
+body[data-appearance="athena-dark"] .indexed-stat{background:var(--secondary);color:var(--foreground)}
+
+body[data-appearance="athena-dark"] .all-viz{border-color:var(--border)}

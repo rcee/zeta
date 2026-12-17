@@ -210,7 +210,7 @@ body[data-appearance="athena-dark"] .rec-filter-menu input[type="checkbox"]:chec
 
 .content.landing>h1{font-weight:700}
 
-body[data-page="landing"] .landing .outcomes-metric-header h2{font:600 14px/20px Lato,Arial,sans-serif}.metric-legend-button{line-height:16px}.outcomes-svg{fill:oklch(55.4391% .040717 257.417)}.outcomes-gridline{stroke:oklch(92.8761% .0126187 255.508)}.influenced-chart .outcomes-svg path,.influenced-chart .outcomes-svg line,.influenced-chart .outcomes-svg circle{vector-effect:non-scaling-stroke}@media(max-width:600px){.influenced-chart .outcomes-svg text{font-size:11px}}
+body[data-page="landing"] .landing .outcomes-metric-header h2{font:600 14px/20px Lato,Arial,sans-serif}.metric-legend-button{line-height:16px}.outcomes-svg{fill:oklch(55.4391% .040717 257.417)}.outcomes-gridline{stroke:var(--border)}.influenced-chart .outcomes-svg path,.influenced-chart .outcomes-svg line,.influenced-chart .outcomes-svg circle{vector-effect:non-scaling-stroke}@media(max-width:600px){.influenced-chart .outcomes-svg text{font-size:11px}}
 
 @media(max-width:600px){.indexed-jan-label{display:none}}
 
@@ -221,3 +221,34 @@ body[data-page="landing"] .landing .outcomes-metric-header h2{font:600 14px/20px
 .goals-browse-header{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:16px}.content .goals-browse-header h2{margin:0}.goals-browse-header .rec-landing-actions{margin:0}.all-scorecards{row-gap:16px}.all-scorecards .indexed-stat{grid-column:span 6}@media(max-width:600px){.all-scorecards .indexed-stat{grid-column:1/-1}.goals-browse-header{align-items:flex-start}}
 .all-scorecards{grid-template-columns:repeat(12,minmax(0,1fr))}.all-scorecards .indexed-stat{grid-column:span 2}.all-scorecards .indexed-stat-label,.all-scorecards .indexed-stat-value small{white-space:nowrap}@media(max-width:1200px){.all-scorecards .indexed-stat{grid-column:span 4}}@media(max-width:800px){.all-scorecards .indexed-stat{grid-column:span 6}}@media(max-width:430px){.all-scorecards .indexed-stat{grid-column:1/-1}}
 .outcomes-header-context p:first-child{font-weight:400}
+
+/* Olympus chart series colors, from the Storybook chart palette. */
+.series-conversions{stroke:oklch(72.1685% .176688 305.504)}
+.series-revenue{stroke:oklch(70.4871% .186721 47.6044)}
+.series-roas{stroke:oklch(76.859% .164659 70.0804)}
+.series-ltv{stroke:oklch(72.2746% .192007 149.579)}
+.metric-legend-dot.series-conversions,.metric-date-dot.series-conversions{background:oklch(72.1685% .176688 305.504);fill:oklch(72.1685% .176688 305.504)}
+.metric-legend-dot.series-revenue,.metric-date-dot.series-revenue{background:oklch(70.4871% .186721 47.6044);fill:oklch(70.4871% .186721 47.6044)}
+.metric-legend-dot.series-roas,.metric-date-dot.series-roas{background:oklch(76.859% .164659 70.0804);fill:oklch(76.859% .164659 70.0804)}
+.metric-legend-dot.series-ltv,.metric-date-dot.series-ltv{background:oklch(72.2746% .192007 149.579);fill:oklch(72.2746% .192007 149.579)}
+
+/* Storybook Full B annotated chart marker. */
+.influenced-chart .metric-date-dot{stroke:var(--card);stroke-width:2}
+
+/* One or two metrics use the compact scorecard width. */
+.indexed-stats:has(> .indexed-stat:nth-child(1):last-child) > .indexed-stat,
+.indexed-stats:has(> .indexed-stat:nth-child(2):last-child) > .indexed-stat{width:100%;max-width:188px;box-sizing:border-box;grid-column:span 2}
+@media(max-width:900px){.indexed-stats:has(> .indexed-stat:nth-child(1):last-child) > .indexed-stat,.indexed-stats:has(> .indexed-stat:nth-child(2):last-child) > .indexed-stat{grid-column:span 4}}
+@media(max-width:600px){.indexed-stats:has(> .indexed-stat:nth-child(1):last-child) > .indexed-stat,.indexed-stats:has(> .indexed-stat:nth-child(2):last-child) > .indexed-stat{grid-column:span 12}}
+
+/* Scorecard text stays on one line; cards share the 12-column grid equally. */
+.all-scorecards .indexed-stat-value, .indexed-stats .indexed-stat-value { width:max-content; max-width:none; }
+.all-scorecards .indexed-stat-label, .all-scorecards .indexed-stat-value small,
+.indexed-stats .indexed-stat-label, .indexed-stats .indexed-stat-value small { white-space:nowrap; }
+.all-scorecards > .indexed-stat, .indexed-stats:has(> .indexed-stat:nth-child(3)) > .indexed-stat,
+.indexed-stats:has(> .indexed-stat:nth-child(3)) > .indexed-stat:last-child { grid-column:span var(--scorecard-span, 4); }
+
+/* Preserve readable two-column scorecards on narrow screens. */
+@media(max-width:600px){.all-scorecards .indexed-stat,.indexed-stats .indexed-stat{padding:8px}}
+
+.indexed-stats{row-gap:16px}
