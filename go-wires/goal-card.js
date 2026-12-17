@@ -1,4 +1,11 @@
 window.goalCard = (showUpdated = false, variant = false) => {
+  if (variant === 'engagement-complete-1' || variant === 'engagement-complete-2') {
+    const first = variant === 'engagement-complete-1';
+    const value = first ? '1,100' : '800';
+    const percent = first ? '110%' : '80%';
+    const dates = first ? 'Oct. 1, 2025 – Jun. 30, 2026' : 'Mar. 1 – Aug. 31, 2026';
+    return `<a class="goal-card" href="goal-detail.html" aria-label="Open goal details"><div class="card-header"><div class="card-identity"><span class="goal-icon"><img src="assets/goals/mouse-pointer-click.svg" alt=""></span><span><strong>Increase Engagement</strong><small>${dates}</small></span></div><span class="badge badge-inactive">Complete</span></div><div class="goal-progress goal-progress-complete"><div class="progress-heading"><div class="progress-stat"><strong>${percent}</strong><span>Progress to Clicks target</span></div><span class="goal-target">${value} of 1,000</span></div><div class="progress-row"><div class="progress-track"><div style="width:${first ? 100 : 80}%"></div></div></div><div class="forecast"><span>Forecast</span><span>—</span></div></div><div class="metrics"><div><small>Related Recommendations</small><strong>${first ? 15 : 18}</strong></div><div><small>Active</small><strong>0</strong></div><div><small>Ready to Activate</small><strong>0</strong></div></div></a>`;
+  }
   const revenue = variant === true;
   const efficiency = variant === "efficiency";
   const complete = variant === "complete";

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>G&amp;O Wireframes — Recommendation Detail</title>
+    <link rel="stylesheet" href="goals.css?v=muted-rec-description-1" />
+    <link rel="stylesheet" href="placeholder-shell.css" />
+  <link rel="stylesheet" href="appearance.css?v=dot-no-stroke-1"><link rel="stylesheet" href="rec-detail.css?v=accordion-background-v1-1"><link rel="stylesheet" href="goal-card.css?v=15"><link rel="stylesheet" href="olympus-grid.css?v=1"></head>
+  <body class="page-recommendation">
+    <div class="wireframe">
+      <aside class="rail" aria-label="Navigation placeholder">
+        <span class="rail-block"></span>
+        <div class="rail-middle">
+          <span class="rail-block"></span>
+          <div class="rail-group"><span class="rail-block"></span><span class="rail-block"></span></div>
+          <div class="rail-group"><span class="rail-block"></span><span class="rail-block"></span><span class="rail-block"></span><span class="rail-block"></span></div>
+        </div>
+        <span class="rail-block"></span>
+      </aside>
+      <main class="window">
+        <header class="app-header">Goals &amp; Outcomes</header>
+        <div class="page-header">
+          <div class="page-heading">
+            <span class="control-placeholder"></span>
+            <span class="control-placeholder"></span>
+            <h1>Enable Mobile App delivery channel</h1>
+          </div>
+        </div>
+        <div class="page-content rec-detail-content">
+          <div class="rec-detail-panel" id="rec-overview">
+          <div class="rec-detail-columns olympus-grid"><div class="rec-detail-main">
+          <section aria-labelledby="about-recommendation"><h2 id="about-recommendation">About this Recommendation</h2><p class="rec-intro">We recommend enabling the Mobile App delivery channel for this campaign. Our predictive modeling indicates that this change could increase clicks and conversions, while also increasing cost per acquisition.</p></section>
+          <section aria-labelledby="what-to-expect"><h2 id="what-to-expect">What To Expect</h2><p>Our predictive modeling indicates optimizing your mobile app enabled for the specified campaign will increase clicks, CPA, conversions and help you reach your performance goal more efficiently.</p><p>Please note that based on current data, all mobile app enabled were considered and additional optimizations would not make as significant an impact on clicks, CPA, conversions performance.</p><div class="forecast-grid" aria-label="Forecast KPIs"></div></section>
+          <section aria-labelledby="why-this-works"><h2 id="why-this-works">Why This Works</h2><p>Our models compare this campaign’s click performance with other campaigns in your account. The comparison indicates that this campaign is underperforming its peers, suggesting an opportunity to improve performance.</p><p>To identify potential improvements, the models consider campaign characteristics such as budget, duration, targeting, supply partners, ad format, and placement size. Based on patterns observed in similar campaign setups, the models identified enabling Mobile App as a potential way to improve performance.</p></section>
+          </div><aside class="rec-detail-side" aria-label="Recommendation information"><div class="rec-detail-meta"><h2 class="rec-detail-title">Enable Mobile App delivery channel</h2><div class="rec-detail-meta-row"><h2>Status</h2><span class="rec-card-status available">Available</span></div><div class="rec-detail-meta-row"><h2>Confidence Score</h2><span class="confidence"><span class="confidence-dot" aria-hidden="true"></span><span>93% <span class="confidence-slash">/</span> Direct Goal Match</span></span></div><div class="rec-detail-meta-row"><h2>Related Goal</h2><a class="related-goal-link" href="goal-detail.html">Increase Revenue</a></div><div class="rec-detail-meta-row"><h2>Updated</h2><span>Today</span></div></div><div class="rec-detail-actions"><button type="button" class="primary-button" id="activate-now">Activate</button></div></aside>
+          </div></div>
+          <section class="activate-panel olympus-grid" id="rec-activate" aria-label="Activate recommendation" hidden>
+            <div class="activation-accordion">
+            <section class="activation-section">
+            <h2><button class="accordion-trigger" type="button" aria-expanded="true" aria-controls="activation-configure"><span class="accordion-heading"><span class="accordion-number">1</span>Choose Tactics</span><span class="accordion-chevron" aria-hidden="true"></span></button></h2>
+            <div class="activation-configure" id="activation-configure">
+              <p>Enable this recommendation for the tactics you select. Unselected tactics will keep their current setting.</p>
+              <div class="activate-table-wrap"><table class="activate-table"><colgroup><col class="select-col"><col class="name-col"><col class="setting-col"><col class="setting-col"><col class="setting-col"></colgroup><thead><tr><th scope="col"><input type="checkbox" aria-label="Select all modifications" data-select-all></th><th scope="col">Name</th><th scope="col">Current</th><th scope="col">Recommended</th><th scope="col">After Activation</th></tr></thead><tbody></tbody></table></div>
+            </div>
+            </section>
+            <section class="activation-section">
+            <h2><button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="activation-choice"><span class="accordion-heading"><span class="accordion-number">2</span>Choose How To Launch</span><span class="accordion-chevron" aria-hidden="true"></span></button></h2>
+            <div class="activation-choice" id="activation-choice" hidden>
+              <div class="activation-cards" role="group" aria-label="Activation type">
+                <button type="button" class="activation-card" data-type="launch" aria-pressed="false"><span class="activation-card-icon"><img src="assets/goals/activation-goal.svg" alt=""></span><span class="activation-card-content"><span class="activation-card-title">Activate Recommendation</span><span class="activation-card-description">Select and apply changes now.</span></span></button>
+                <button type="button" class="activation-card" data-type="test" aria-pressed="false"><span class="activation-card-icon"><img src="assets/goals/activation-test.svg" alt=""></span><span class="activation-card-content"><span class="activation-card-title">Launch as Test</span><span class="activation-card-description">Compare recommended changes with your current settings.</span></span></button>
+              </div>
+            </div>
+            </section>
+            <section class="activation-section">
+            <h2><button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="activation-review"><span class="accordion-heading"><span class="accordion-number">3</span>Review &amp; Activate</span><span class="accordion-chevron" aria-hidden="true"></span></button></h2>
+            <div class="activation-review" id="activation-review" hidden>
+              <p>Review the changes below before activating. To make adjustments, update your selections above.</p>
+              <section class="changes-summary" aria-labelledby="changes-summary-title"><h3 id="changes-summary-title">Summary of Changes <span class="changes-count" aria-live="polite"></span></h3><p class="changes-setting">Mobile App delivery channel</p><div class="changes-table-wrap"><table class="changes-table"><thead><tr><th scope="col">Name</th><th scope="col">Current → After Activation</th></tr></thead><tbody class="changes-rows"></tbody></table></div></section>
+            </div>
+            </section></div>
+          </section>
+        </div>
+      </main>
+    </div>
+    <iframe class="sitemap-overlay" src="sitemap.html?overlay=1&amp;v=2" title="Site map navigation"></iframe>
+    <script src="placeholder-shell.js?v=6"></script>
+    <script src="goal-card.js?v=progress-to-1"></script>
+    <script src="recommendation-card.js?v=footer-1"></script>
+    <script src="rec-detail.js?v=status-card-v1-2"></script>
+    <script src="recommendation-layout.js?v=1"></script>
+    <script src="overlay.js?v=2"></script>
+  <script src="appearance.js?v=versions-1"></script></body>
+</html>

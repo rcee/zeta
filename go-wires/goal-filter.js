@@ -6,7 +6,7 @@
   const menu = bar.querySelector('.rec-filter-menu');
   const chips = bar.querySelector('.rec-filter-chips');
   const clear = bar.querySelector('.rec-filter-clear');
-  const current = ['active', 'inactive', 'draft'];
+  const current = ['active', 'inactive', 'draft', 'complete'];
   const options = [['all', 'All'], ['active', 'Active'], ['inactive', 'Inactive'], ['draft', 'Draft'], ['complete', 'Complete']];
   let enabled = true;
   let selected = new Set(current);
