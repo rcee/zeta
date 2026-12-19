@@ -334,7 +334,6 @@ body[data-appearance="athena-dark"] .active-performance{background:rgba(23,23,23
 .rec-top-row.olympus-grid{grid-template-columns:repeat(9,minmax(0,1fr)) repeat(3,minmax(0,89.333px));gap:16px;align-items:start;margin:0 0 24px;width:100%}
 .rec-top-row>.rec-visualization{grid-column:1 / span 9;min-width:0;padding:24px;border:1px dashed #aab9ca;border-radius:16px;background:rgba(255,255,255,.7)}
 .rec-top-row>.rec-detail-side{grid-column:10 / -1;grid-row:1;width:300px;max-width:none}
-.rec-metric-tabs{display:flex;width:max-content;margin:0 auto 16px}
 .rec-detail-content #rec-overview .rec-visualization h2{margin:0 0 8px;font:600 16px/24px Lato,Arial,sans-serif}
 .rec-visualization .forecast-grid{margin-top:12px}
 .rec-visualization .active-performance{padding:0;border:0;background:none}
@@ -388,14 +387,12 @@ body[data-appearance="athena-dark"] .rec-detail-title,body[data-appearance="athe
 .rec-visualization .forecast-card.statistic-scorecard{background:color-mix(in oklab,var(--secondary) 30%,transparent)}
 .rec-visualization .forecast-card.statistic-scorecard:hover{background:color-mix(in oklab,var(--secondary) 30%,transparent)}
 .rec-top-row>.rec-visualization{background:var(--color-opacity-70,rgba(255,255,255,.7))}
-/* Primary surfaces; both metric views share the natural height of the larger view. */
+/* Primary surfaces follow the active metric view's natural height. */
 .rec-top-row>.rec-detail-side,.rec-top-row>.rec-visualization{background:var(--primary-foreground,#fff)}
 .rec-top-row>.rec-detail-side{align-self:start;height:auto}
 .rec-top-row>.rec-visualization{min-height:0;align-self:start}
 .rec-top-row .rec-detail-actions{background:transparent}
-.rec-metric-views{display:grid;grid-template-columns:minmax(0,1fr)}
-.rec-metric-views>.rec-forecast-view,.rec-metric-views>.active-performance{grid-column:1;grid-row:1;min-width:0}
-.rec-metric-views>.metric-view-inactive{display:none}
+.rec-metric-views{min-width:0}
 body[data-appearance="athena-dark"] .rec-top-row>.rec-detail-side,body[data-appearance="athena-dark"] .rec-top-row>.rec-visualization{background:var(--primary-foreground,#171717)}
 /* Allow the body to follow the metrics independently of the status card. */
 @media(min-width:901px){
@@ -486,10 +483,6 @@ body[data-appearance="athena-dark"] .rec-detail-content #rec-overview .rec-unifi
 .rec-unified .rec-copy-inner section:last-child{border-bottom:0;padding-bottom:0}
 .rec-unified .rec-copy-inner{display:block}
 .rec-detail-content #rec-overview .rec-unified .rec-visualization{padding:28px 0;border-bottom:1px solid var(--border)}
-.rec-impact-heading{display:flex;justify-content:space-between;align-items:center;gap:16px}
-.rec-detail-content #rec-overview .rec-impact-heading h2{margin:0;font:600 14px/20px Inter,Arial,sans-serif}
-.rec-metric-tabs{margin:0}
-.rec-performance-empty{min-height:140px;display:flex;align-items:center;justify-content:center;background:var(--background,#f8fafc);border:1px solid var(--border);border-radius:var(--radius,16px);margin-top:16px;padding:16px;font:400 14px/20px Inter,Arial,sans-serif}
 .compact-area-card .compact-area-date{color:var(--muted);font:400 12px/16px Inter,Arial,sans-serif}
 .compact-area-value{display:block;margin-top:16px;font:700 20px/24px Inter,Arial,sans-serif}
 .compact-area-chart{display:block;width:100%;height:70px}
@@ -515,18 +508,16 @@ body[data-appearance="athena-dark"] .rec-detail-content #rec-overview .rec-unifi
 .rec-detail-content #rec-overview .rec-editorial-row .rec-intro,.rec-unified .rec-copy-inner section p{grid-column:3}
 .scorecard-values{width:100%;justify-content:space-between;gap:8px}
 .rec-visualization .forecast-grid{gap:16px}
-.rec-performance-empty{gap:48px}
-.rec-detail-content #rec-overview .rec-performance-empty p{width:227px;margin:0;font:400 16px/24px Inter,Arial,sans-serif}
-.rec-inactive-chart{position:relative;width:225px;height:106px;flex:none}
-.rec-inactive-grid{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between}
-.rec-inactive-grid img{display:block;width:225px;height:1px}
-.rec-inactive-plots{position:absolute;inset:0;width:225px;height:106px}
 .rec-visualization .active-performance .forecast-grid{margin-top:16px}
 @media(max-width:650px){
  .rec-detail-content #rec-overview .rec-editorial-row,.rec-unified .rec-copy-inner section{grid-template-columns:repeat(12,minmax(0,1fr))}
  .rec-detail-content #rec-overview .rec-editorial-row h2,.rec-detail-content #rec-overview .rec-editorial-row .rec-intro,.rec-unified .rec-copy-inner section h2,.rec-unified .rec-copy-inner section p{grid-column:1 / -1}
  .rec-detail-content #rec-overview .rec-unified .rec-status-bar .rec-detail-meta-row:nth-child(n){grid-column:span 6;margin-left:0}
- .rec-performance-empty{flex-wrap:wrap;gap:16px}
+}
+@media(min-width:651px){
+ .rec-detail-content #rec-overview .rec-unified .rec-status-bar{grid-template-columns:repeat(3,minmax(0,1fr)) 68px}
+ .rec-detail-content #rec-overview .rec-unified .rec-status-bar .rec-detail-meta-row:nth-child(-n+3){grid-column:auto}
+ .rec-detail-content #rec-overview .rec-unified .rec-status-bar .rec-detail-meta-row:nth-child(4){grid-column:4;width:68px;justify-self:end}
 }
 @media(max-width:650px){
  .rec-detail-content #rec-overview .rec-unified .rec-status-bar .rec-detail-meta-row{min-width:0;grid-template-rows:auto auto;align-content:start;padding-right:8px}
@@ -607,9 +598,23 @@ body[data-appearance="athena-dark"] .activation-section{background:transparent}
 .launch-card-action{line-height:12px}
 @media(min-width:701px){.launch-layout{grid-template-columns:minmax(0,568px) minmax(0,1fr)}.launch-layout .activation-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .choices-heading-end{display:flex;align-items:center;gap:16px}
-.choices-section .changes-count{padding:2px 8px;border-radius:10px;background:var(--primary,#2563eb);color:var(--primary-foreground,#fff);font:500 12px/16px Inter,Arial,sans-serif;white-space:nowrap}
+.choices-section .changes-count{padding:2px 8px;border-radius:10px;background:var(--primary,#2563eb);color:var(--primary-foreground,#fff);font:400 12px/16px Inter,Arial,sans-serif;white-space:nowrap}
 .choices-table .activate-name .activate-toggle-spacer{visibility:hidden}
+/* Keep the change summary's visible columns on the 12-column grid. */
+.choices-table{--choices-name-current-gap:16%}
+.choices-table .select-col{width:calc(33% - var(--choices-name-current-gap))}
+.choices-table .name-col{width:44%}
+.choices-table col.name-current-gutter{width:var(--choices-name-current-gap)}
+.choices-table col:nth-child(4),.choices-table col:nth-child(8){width:11.5%}
+.choices-table col.setting-gutter,.choices-table col:nth-child(6){width:0}
+.choices-table th:nth-child(2){padding-left:40px}
+.choices-table td{height:36px}
+.choices-table .activate-name{height:36px}
+.choices-table .activate-name[data-depth="2"]>span:last-child{max-width:300px}
+.choices-table tbody tr:hover td{background:transparent}
+body[data-appearance="athena-dark"] .choices-table tbody tr:hover td{background:transparent}
 @media(max-width:650px){.activate-table .setting-status{display:flex;flex-wrap:wrap;min-width:0;max-width:100%}.activate-table .setting-status span{min-width:0;overflow-wrap:anywhere}}
+@media(max-width:650px){.choices-section .activate-table-wrap{overflow-x:auto}.choices-table{min-width:900px}}
 
 .rec-detail-content .test-details h3{display:flex;align-items:center;min-height:32px}
 .choices-section[hidden]{display:none}
@@ -625,3 +630,53 @@ body[data-appearance="athena-dark"] .activation-section{background:transparent}
 .notification-entry{display:flex;gap:8px}.notification-entry input{min-width:0;flex:1}.notification-add{padding:0 10px;border:1px solid var(--border);border-radius:8px;background:var(--primary-foreground,#fff);color:var(--foreground);font:500 12px/16px Inter,Arial,sans-serif;cursor:pointer}
 
 .notification-trigger{cursor:default}
+
+body[data-appearance="athena-dark"] .rec-visualization .forecast-card.statistic-scorecard,
+body[data-appearance="athena-dark"] .rec-visualization .forecast-card.statistic-scorecard:hover{background:var(--secondary)}
+
+.rec-unified .rec-chart-header{grid-column:1 / -1;display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.rec-chart-title{display:flex;align-items:flex-start;gap:8px;min-width:0}
+.rec-detail-content #rec-overview .rec-unified .rec-chart-title .rec-detail-title{margin:0;font:600 14px/20px Lato,Arial,sans-serif}
+.rec-detail-content #rec-overview .rec-chart-subtitle{margin:0;color:var(--muted);font:400 12px/18px Lato,Arial,sans-serif}
+@media(max-width:650px){.rec-chart-header{flex-wrap:wrap}}
+
+.rec-detail-content #rec-overview .rec-unified{padding:16px}
+.rec-detail-content #rec-overview .rec-unified .rec-detail-side .rec-chart-title h2.rec-detail-title{margin:0;padding:0;font:600 14px/20px Lato,Arial,sans-serif}
+.rec-unified .rec-status-bar{padding-top:28px}
+
+.page-recommendation .app-nav .rec-detail-actions{position:relative}
+.rec-dropdown-trigger:not(.rec-manage-button)::before{content:"";order:1;height:16px;border-left:1px solid var(--border)}
+.rec-dropdown-trigger:not(.rec-manage-button)::after{content:"";order:2;width:16px;height:16px;background:currentColor;mask:url(assets/goals/tree-chevron-down.svg) center/contain no-repeat;-webkit-mask:url(assets/goals/tree-chevron-down.svg) center/contain no-repeat}
+.rec-activate-menu{position:absolute;right:0;top:calc(100% + 4px);z-index:30;width:max-content;padding:4px;border:1px solid var(--border);border-radius:8px;background:var(--primary-foreground,#fff);box-shadow:0 2px 8px #0002}
+.rec-activate-menu button{display:block;width:100%;padding:8px;border:0;border-radius:6px;text-align:left;background:transparent;color:var(--secondary-foreground);font:400 14px/20px Lato,Arial,sans-serif}
+.rec-activate-menu button:hover,.rec-activate-menu button:focus-visible{background:var(--secondary)}
+.page-recommendation .app-nav .rec-detail-actions{display:inline-flex;align-items:center;--border-subtle:var(--custom-border-subtle,oklch(0% 0 0/.05));--destructive:oklch(50.542% .190493 27.5181)}
+body[data-appearance="athena-dark"] .app-nav .rec-detail-actions{--border-subtle:var(--custom-border-subtle,oklch(100% 3.7274e-8 89.8756/.1));--destructive:oklch(70.2184% .189226 22.2279)}
+.page-recommendation .app-nav #activate-now:not(.rec-manage-button){height:28px;padding:0 12px;border:0;border-radius:8px 0 0 8px;background:var(--primary);color:var(--primary-foreground,#fff);font:400 12px/12px Lato,Arial,sans-serif}
+.page-recommendation .app-nav .rec-detail-actions .rec-dropdown-trigger{display:grid;place-items:center;flex:0 0 28px;width:28px;min-width:28px;height:28px;padding:0;border:0;border-left:1px solid var(--border-subtle);border-radius:0 8px 8px 0;background:var(--primary);color:var(--primary-foreground,#fff)}
+.rec-dropdown-trigger:not(.rec-manage-button)::before{content:none}
+.rec-dropdown-trigger:not(.rec-manage-button)::after{content:"";width:16px;height:16px;background:currentColor;mask:url(assets/goals/tree-chevron-down.svg) center/contain no-repeat;-webkit-mask:url(assets/goals/tree-chevron-down.svg) center/contain no-repeat}
+.rec-activate-menu button.rec-menu-delete{color:var(--destructive)}
+
+.rec-detail-content #rec-overview .rec-unified .rec-visualization{padding-top:28px}
+.rec-metric-heading-row{display:flex;align-items:flex-start;gap:16px;margin-bottom:8px}
+.rec-detail-content #rec-overview .rec-unified .rec-visualization h2.rec-metric-heading{margin:0;font:500 14px/20px Inter,Arial,sans-serif}
+@media(max-width:650px){.rec-detail-content #rec-overview .rec-unified .rec-visualization{padding-top:20px}}
+.rec-visualization .forecast-grid,.rec-visualization .active-performance .forecast-grid{margin-top:0}
+.rec-detail-content #rec-overview .rec-unified .rec-editorial-row h2{font:500 14px/20px Inter,Arial,sans-serif}
+
+/* Remove the date and vertically align the existing icon and title. */
+.rec-unified .rec-chart-header{justify-content:flex-start;align-items:center}
+.rec-chart-title{align-items:center;justify-content:flex-start}
+.rec-detail-content #rec-overview .rec-unified .rec-chart-title h2.rec-detail-title{text-align:left}
+
+/* Activate Now and Manage reuse the same left-aligned icon/title scale. */
+.rec-detail-content .activation-accordion > .activation-title{display:flex;align-items:center;justify-content:flex-start;gap:8px;text-align:left;font:600 14px/20px Lato,Arial,sans-serif}
+.rec-detail-content .activation-accordion > .activation-title::before{content:"";display:block;flex:none;width:40px;height:40px;background:var(--secondary-foreground,var(--foreground));mask:url('assets/goals/phone.svg') center/16px 16px no-repeat;-webkit-mask:url('assets/goals/phone.svg') center/16px 16px no-repeat}
+.rec-detail-content .activation-accordion > .activation-title.activation-now-view::before{background:#3081f7}
+
+/* Forecast and Performance cards share one surface; icon tiles stay unboxed. */
+.rec-visualization .rec-forecast-view .scorecard-icon{border:0;background:transparent}
+.rec-visualization .active-performance .scorecard-icon{border:0;background:transparent}
+
+body[data-appearance="athena-dark"] .scorecard-icon img{filter:invert(1)}

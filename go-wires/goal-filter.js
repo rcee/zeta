@@ -20,9 +20,15 @@
     if (trigger) trigger.setAttribute('aria-expanded', 'false');
   }
   function render() {
-    cards.forEach(card => { card.hidden = enabled && !selected.has(card.dataset.goalStatus); });
+    const category = document.querySelector('[aria-label="Primary goal metric"] .active').textContent.trim();
+    const inCategory = card => category === 'All' || card.dataset.goalCategory === category;
+    cards.forEach(card => { card.hidden = !inCategory(card) || (enabled && !selected.has(card.dataset.goalStatus)); });
     updateCardColumns(grid);
     const visible = cards.filter(card => !card.hidden).length;
+    window.goalChartStatuses = new Set(enabled ? selected : current);
+    window.renderOutcomesChart(category);
+    const name = category === 'Customer LTV' ? 'Customer Lifetime Value' : category;
+    document.querySelector('#goals-browse-heading').textContent = category === 'All' ? `All Goals` : `${name} Goals`;
     const count = bar.querySelector('.filter-category-count');
     count.textContent = `(${visible})`;
     count.hidden = !enabled;
@@ -32,7 +38,7 @@
     if (!enabled) return;
     const wrapper = document.createElement('div');
     wrapper.className = 'rec-filter-chip-wrap';
-    wrapper.innerHTML = `<div class="rec-filter-chip"><button type="button" class="rec-filter-chip-open" aria-expanded="false" aria-controls="goal-popover-status">Status</button><button type="button" class="rec-filter-chip-remove" aria-label="Remove Status filter"><img src="assets/goals/filter-x.svg" alt=""></button></div><div class="rec-filter-popover" id="goal-popover-status" role="group" aria-label="Status filter" hidden><div class="rec-filter-options">${options.map(([value, label]) => `<label><input type="checkbox" value="${value}" ${(value === 'all' ? current.every(status => selected.has(status)) : selected.has(value)) ? 'checked' : ''}><span>${label}</span><span class="filter-count">${cards.filter(card => value === 'all' ? current.includes(card.dataset.goalStatus) : card.dataset.goalStatus === value).length}</span></label>`).join('')}</div><div class="rec-filter-actions"><button type="button" class="rec-filter-apply">Apply</button></div></div>`;
+    wrapper.innerHTML = `<div class="rec-filter-chip"><button type="button" class="rec-filter-chip-open" aria-expanded="false" aria-controls="goal-popover-status">Status</button><button type="button" class="rec-filter-chip-remove" aria-label="Remove Status filter"><img src="assets/goals/filter-x.svg" alt=""></button></div><div class="rec-filter-popover" id="goal-popover-status" role="group" aria-label="Status filter" hidden><div class="rec-filter-options">${options.map(([value, label]) => `<label><input type="checkbox" value="${value}" ${(value === 'all' ? current.every(status => selected.has(status)) : selected.has(value)) ? 'checked' : ''}><span>${label}</span><span class="filter-count">${cards.filter(card => inCategory(card) && (value === 'all' ? current.includes(card.dataset.goalStatus) : card.dataset.goalStatus === value)).length}</span></label>`).join('')}</div><div class="rec-filter-actions"><button type="button" class="rec-filter-apply">Apply</button></div></div>`;
     chips.append(wrapper);
     const trigger = wrapper.querySelector('.rec-filter-chip-open');
     const panel = wrapper.querySelector('.rec-filter-popover');
@@ -55,5 +61,6 @@
   clear.addEventListener('click', () => { enabled = false; close(); render(); });
   document.addEventListener('click', event => { if (!bar.contains(event.target)) close(); });
   document.addEventListener('keydown', event => { if (event.key === 'Escape') close(); });
+  window.applyGoalFilters = render;
   render();
 })();

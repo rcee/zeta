@@ -32,7 +32,7 @@
 .rec-header-title,.rec-header-goal{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rec-header-title{font-size:12px;line-height:16px}
 .rec-header-goal{color:var(--muted);font-size:12px;font-weight:400;line-height:16px}
-.rec-card-icon{display:grid;place-items:center;flex:none;width:32px;height:32px;border:.5px solid #cbd5e1;border-radius:6px;background:var(--secondary)}
+.rec-card-icon{display:grid;place-items:center;flex:none;width:32px;height:32px;border:0;border-radius:6px;background:transparent}
 .rec-card-icon img,.rec-trend img{display:block;width:16px;height:16px}
 .rec-card-status,.rec-match{flex:none;padding:2px 8px;border:1px solid var(--border);border-radius:10px;background:#dcfce7;color:#15803d;font-size:12px;line-height:16px}
 .rec-card-status.available{background:#dbeafe;color:#1d4ed8}
@@ -252,3 +252,51 @@ body[data-page="landing"] .landing .outcomes-metric-header h2{font:600 14px/20px
 @media(max-width:600px){.all-scorecards .indexed-stat,.indexed-stats .indexed-stat{padding:8px}}
 
 .indexed-stats{row-gap:16px}
+
+/* Taller outcomes chart while preserving the shared chart width. */
+body[data-page="landing"] .influenced-chart .outcomes-svg{height:calc(18.55vw + 50px)}
+@media(max-width:600px){body[data-page="landing"] .influenced-chart .outcomes-svg{height:200px}}
+
+/* One or two metrics hug their content, including card padding. */
+.indexed-stats:has(> .indexed-stat:nth-child(1):last-child) > .indexed-stat,
+.indexed-stats:has(> .indexed-stat:nth-child(2):last-child) > .indexed-stat{width:max-content;min-width:max-content;max-width:none;grid-column:span 4}
+@media(max-width:700px){.indexed-stats:has(> .indexed-stat:nth-child(1):last-child) > .indexed-stat,.indexed-stats:has(> .indexed-stat:nth-child(2):last-child) > .indexed-stat{grid-column:1/-1}}
+
+.indexed-stats:has(> .indexed-stat:nth-child(1):last-child),.indexed-stats:has(> .indexed-stat:nth-child(2):last-child){display:flex;flex-wrap:wrap;gap:16px}
+
+#outcomes-chart{position:relative}
+#outcomes-chart .marker-hover-guide{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 4;opacity:.55;pointer-events:none}
+#outcomes-chart .metric-date-dot{stroke:var(--card);stroke-width:1.5px}
+#outcomes-chart .metric-date-dot.is-date-active,#outcomes-chart .metric-date-dot:hover,#outcomes-chart .metric-date-dot:focus{r:4.5px;stroke-width:2px}
+#outcomes-chart .metric-legend-dot{width:8px;height:8px}
+#outcomes-chart .milestone-detail{position:absolute;z-index:3;display:flex;flex-direction:column;gap:2px;transform:translate(-50%,calc(-100% - 10px));margin:0;padding:8px 12px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--foreground);box-shadow:0 1px 3px rgba(0,0,0,.12);font-size:12px;line-height:16px;white-space:nowrap;pointer-events:none}
+#outcomes-chart .milestone-detail[hidden]{display:none}
+
+/* Match Olympus chart heading and subtitle typography. */
+.outcomes-header-context{margin-top:0}
+.outcomes-header-context p{line-height:18px}
+
+@media(max-width:600px){.goals-browse-header{flex-wrap:wrap}.goals-browse-header .rec-landing-actions{width:100%}}
+
+.goals-section > .rec-landing-actions{width:100%;margin:0 0 16px}
+.goals-browse-header{margin-bottom:8px}
+
+/* Storybook chart heading: a 16px icon in a 40px unadorned slot. */
+.chart-heading{display:flex;align-items:flex-start;gap:12px;min-width:0}
+.chart-heading-icon{display:flex;flex:none;align-items:center;justify-content:center;width:40px;height:40px}
+.chart-heading-icon::before{content:"";display:block;width:16px;height:16px;background:var(--secondary-foreground);mask:var(--chart-icon) center/contain no-repeat;-webkit-mask:var(--chart-icon) center/contain no-repeat}
+.chart-heading>div{min-width:0}
+
+.new-goal-button{gap:4px;white-space:nowrap}.new-goal-button img{display:block;filter:brightness(0) invert(1)}
+
+.chart-heading-icon{border-radius:8px;background:transparent}
+
+body[data-page="landing"] .goals-section > .rec-landing-actions{align-items:flex-start}
+
+/* Keep goal cards left aligned at their 500px maximum within the 12-column grid. */
+body[data-page="landing"] .goal-grid.olympus-grid{justify-content:start;align-content:start}
+body[data-page="landing"] .goal-grid.olympus-grid > .goal-card{width:100%;max-width:500px;justify-self:start}
+
+/* A short metric row still uses full-size cards and stays left aligned. */
+.indexed-stats:has(> .indexed-stat:nth-child(1):last-child) > .indexed-stat,
+.indexed-stats:has(> .indexed-stat:nth-child(2):last-child) > .indexed-stat{min-width:200px}

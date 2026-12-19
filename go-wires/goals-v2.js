@@ -6,6 +6,7 @@ const segmented = (label, options, selected=0) => `<div class="segmented" role="
 const landing = `<div class="content landing"><h1>Outcomes</h1><section class="viz all-viz" aria-label="Outcomes"><div class="viz-toggles">${segmented('Time range',['Year-To-Date','All Time'])}${segmented('Metrics',['Primary Metrics','All Metrics'])}</div><span>Influenced Metrics Visualizations</span></section><section class="goals-section"><h2>Browse Goals</h2><div class="toolbar"><div class="segmented view-toggle" role="group" aria-label="Goal view"><button type="button" aria-pressed="false" aria-label="Table view">${icon('table')}</button><button type="button" class="active" aria-pressed="true" aria-label="Grid view">${icon('grid')}</button></div><span class="toolbar-divider"></span><div class="tool-group"><button type="button" id="search-button" aria-label="Search goals">${icon('search')}</button><button type="button" id="filter-button" aria-label="Filter goals">${icon('filter')}</button><button type="button" aria-label="More options" disabled>${icon('ellipsis')}</button></div></div><div class="goal-grid">${Array.from({length:5},(_, index)=>window.goalCard(false, index === 1 ? true : index === 2 ? "efficiency" : index === 3 ? "draft" : index === 4 ? "complete" : false)).join('')}</div></section></div>`;
 const recommendationActionBar = (activeCount, availableCount, detailPage = false) => `<div class="related-toolbar"><div class="segmented rec-status" role="group" aria-label="Recommendation status"><button type="button" class="active" aria-pressed="true" data-status="all">All <span class="count">${activeCount + availableCount}</span></button><button type="button" aria-pressed="false" data-status="activated">Activated <span class="count">${activeCount}</span></button><button type="button" aria-pressed="false" data-status="available">Available to Activate <span class="count">${availableCount}</span></button></div><div class="segmented view-toggle rec-view" role="group" aria-label="Recommendation view"><button type="button" aria-pressed="false" aria-label="Table view">${icon('table')}</button><button type="button" class="active" aria-pressed="true" aria-label="Grid view">${icon('grid')}</button></div><span class="toolbar-divider"></span><div class="tool-group"><button type="button" ${detailPage ? 'id="rec-search-button"' : ''} aria-label="Search recommendations">${icon('search')}</button><button type="button" ${detailPage ? 'id="rec-filter-button"' : ''} aria-label="Filter recommendations">${icon('filter')}</button><button type="button" aria-label="More options" disabled>${icon('ellipsis')}</button></div></div>`;
 const recommendationLandingToolbar = () => `<div class="rec-landing-actions"><div class="related-toolbar"><div class="segmented view-toggle rec-view" role="group" aria-label="Recommendation view"><button type="button" class="active" aria-pressed="true" aria-label="Grid view">${icon('grid')}</button><button type="button" aria-pressed="false" aria-label="Table view">${icon('table')}</button></div></div><div class="rec-filter-bar"><div class="rec-filter-left"><div class="rec-filter-menu-wrap"><button class="rec-filter-add" type="button" aria-expanded="false" aria-controls="rec-filter-menu"><img src="assets/goals/filter-plus.svg" alt=""><span>Filter <span class="filter-badge filter-category-count">2</span></span></button><div class="rec-filter-menu" id="rec-filter-menu" hidden><label><input type="checkbox" data-category="status">Status</label><label><input type="checkbox" data-category="goal">Goals</label><label><input type="checkbox" data-category="type">Type</label></div></div><div class="rec-filter-chips"></div><button type="button" class="rec-filter-clear">Clear</button></div></div></div>`;
+const recommendationStatusTabs = () => `<div class="segmented recommendation-status-tabs" role="group" aria-label="Recommendation status">${[['all','All'],['available','Available to Activate'],['active','Active'],['planned','Saved'],['testing','In Testing'],['tested','Tested'],['completed','Complete']].map(([status,label], index) => `<button type="button" class="${index === 0 ? 'active' : ''}" aria-pressed="${index === 0}" data-status="${status}">${label}</button>`).join('')}</div>`;
 const isRecommendations = document.body.dataset.page === 'recommendations';
 const mixedRecommendationCards = () => {
   const pool = Array.from({length:56}, (_, i) => { const index = i < 49 ? i % 7 : (i % 2 ? 0 : 4); return index === 6 ? { title: 'creative-placeholder' } : { ...window.recommendationSamples[index] }; });
@@ -23,13 +24,29 @@ const mixedRecommendationCards = () => {
   const goals = ['Increase Engagement', 'Increase Cost Efficiency', 'Increase Revenue'];
   return cards.map((item, i) => { seed = (seed * 16807) % 2147483647; return window.sampleRecommendationCard({ ...item, goalDescription: noGoal.has(i) ? '' : goals[seed % goals.length] }, i); }).join('');
 };
-const detail = `<div class="content detail"><div class="detail-overview olympus-grid"><aside class="goal-info" aria-label="Goal information"><div class="goal-info-row"><h2>Goal Status</h2><div class="goal-statuses"><span class="badge">Active</span><span class="badge">On Track</span></div></div><div class="goal-info-row"><h2>Time Remaining</h2><span>30 Days</span></div><div class="goal-info-row"><h2>Last Update</h2><span>Updated today</span></div></aside><section class="viz detail-viz" aria-label="Goal visualization"><div class="detail-viz-content"><div class="viz-top">${segmented('Goal visualization',['Goal Progress','Influenced Metrics'],0)}</div><div id="goal-chart"></div></div></section></div><section class="recommendations rec-landing-section"><h2>Related Recommendations</h2>${recommendationLandingToolbar()}<div class="recommendation-grid olympus-grid">${window.recommendationCard(null, 0, 1)}${mixedRecommendationCards()}</div></section></div>`;
-const recommendationsLanding = isRecommendations ? `<div class="content landing olympus-grid"><section class="viz rec-intro-placeholder olympus-grid-full"><span>Placeholder. Use this area to communicate the purpose and benefits of Recommendations and how to use them to achieve your goals.</span></section><section class="goals-section rec-landing-section olympus-grid-full"><h2>Browse &amp; Manage Recommendations</h2>${recommendationLandingToolbar()}<div class="recommendation-grid olympus-grid">${window.recommendationCard(null, 0, 1)}${mixedRecommendationCards()}</div></section></div>` : '';
-document.querySelector('#app').innerHTML = `<div class="os-shell"><aside class="os-sidebar"><img class="os-logo" src="${asset('athena')}" alt="Athena"><nav class="os-rail" aria-label="Athena navigation">${rail}</nav><img class="os-avatar" src="assets/goals/avatar.png" alt="Account"></aside><div class="os-window"><header class="os-header"><strong>Goals &amp; Outcomes</strong><button class="icon-button" type="button" aria-label="Open side panel">${icon('panel')}</button></header><div class="app-nav ${isRecommendations?'has-sections':''}"><div class="nav-title"><button class="history" type="button" aria-label="Back">${icon('back')}</button><button class="history" type="button" aria-label="Forward" disabled>${icon('forward')}</button><span>${isRecommendations?'Recommendations':document.body.dataset.page==='landing'?'All Goals':'Increase Engagement'}</span></div>${isRecommendations?'':document.body.dataset.page==='landing'?'<a class="primary-button" href="create-goal.html">Add Goal</a>':'<button type="button" class="primary-button">Manage Goal</button>'}</div><main class="os-content">${isRecommendations?recommendationsLanding:document.body.dataset.page==='landing'?landing:detail}</main></div></div>`;
+const detail = `<div class="content detail"><div class="detail-card"><div class="detail-header"><div class="detail-title"><span class="chart-heading-icon" aria-hidden="true" style="--chart-icon:url(assets/goals/mouse-pointer-click.svg)"></span><div><h1>Increase Engagement</h1><p class="detail-title-subtitle">Nov 15, 2026 – Jan 14, 2027</p></div></div>${segmented('Impact view',['Performance','Progress'],0)}</div><div class="detail-meta olympus-grid" aria-label="Goal information"><div><span>Status</span><div class="goal-statuses"><span class="badge">Active</span><span class="badge">On Track</span></div></div><div><span>Primary Metric</span><strong>Clicks</strong></div><div><span>Target</span><strong>2,000 Clicks</strong></div><div><span>Time Remaining</span><strong>30 Days</strong></div><div><span>Updated</span><strong>Today</strong></div></div><section class="detail-impact" aria-label="Impact"><div id="detail-progress" hidden></div><div id="detail-performance"><div id="outcomes-chart"></div></div></section></div><section class="recommendations rec-landing-section"><h2>Related Recommendations</h2>${recommendationLandingToolbar()}<div class="recommendation-grid olympus-grid">${window.recommendationCard(null, 0, 0)}${mixedRecommendationCards()}</div></section></div>`;
+  const recommendationsLanding = isRecommendations ? `<div class="content landing olympus-grid"><section class="viz all-viz rec-outcomes-panel olympus-grid-full" aria-label="Recommendations outcomes"><div class="outcomes-metric-header rec-outcomes-header"><div class="chart-heading"><div><h2 id="recommendations-outcomes-heading">Turn Recommendations Into Outcomes</h2><div class="outcomes-header-context"><p>Athena’s tailored recommendations are here to help achieve your goals.</p></div></div></div>${recommendationStatusTabs()}</div></section><section class="goals-section rec-landing-section olympus-grid-full"><h2 id="recommendations-grid-heading">All Recommendations</h2>${recommendationLandingToolbar()}<div class="recommendation-grid olympus-grid">${window.recommendationCard(null, 0, 0)}${mixedRecommendationCards()}</div></section></div>` : '';
+document.querySelector('#app').innerHTML = `<div class="os-shell"><aside class="os-sidebar"><img class="os-logo" src="${asset('athena')}" alt="Athena"><nav class="os-rail" aria-label="Athena navigation">${rail}</nav><img class="os-avatar" src="assets/goals/avatar.png" alt="Account"></aside><div class="os-window"><header class="os-header"><strong>Goals &amp; Outcomes</strong><button class="icon-button" type="button" aria-label="Open side panel">${icon('panel')}</button></header><div class="app-nav ${isRecommendations?'has-sections':''}"><div class="nav-title"><button class="history" type="button" aria-label="Back">${icon('back')}</button><button class="history" type="button" aria-label="Forward" disabled>${icon('forward')}</button>${!isRecommendations && document.body.dataset.page === 'detail' ? '<a class="nav-parent-link" href="goals-landing.html">Goals</a>' : `<span>${isRecommendations?'Recommendations':'All Goals'}</span>`}</div>${isRecommendations?'':document.body.dataset.page==='landing'?'<a class="primary-button" href="create-goal.html">Add Goal</a>':'<button type="button" class="primary-button">Manage Goal</button>'}</div><main class="os-content">${isRecommendations?recommendationsLanding:document.body.dataset.page==='landing'?landing:detail}</main></div></div>`;
 if (document.body.dataset.page === 'detail') {
+  const sample = document.createElement('div');
+  sample.innerHTML = window.goalCard(false, false);
+  const progress = sample.querySelector('.goal-progress');
+  progress.setAttribute('role', 'progressbar');
+  progress.setAttribute('aria-label', 'Progress to Clicks target');
+  progress.setAttribute('aria-valuemin', '0');
+  progress.setAttribute('aria-valuemax', '100');
+  progress.setAttribute('aria-valuenow', '92');
+  document.querySelector('#detail-progress').append(progress);
   const script = document.createElement('script');
-  script.src = 'goal-chart.js?v=7';
+  script.src = 'outcomes-chart.js?v=detail-axis-spacing-1';
+  script.onload = () => window.renderOutcomesChart('Engagement');
   document.body.append(script);
+  document.querySelectorAll('[aria-label="Impact view"] button').forEach(button => button.addEventListener('click', () => {
+    const performance = button.textContent === 'Performance';
+    document.querySelector('#detail-progress').hidden = performance;
+    document.querySelector('#detail-performance').hidden = !performance;
+    if (performance && window.renderOutcomesChart) window.renderOutcomesChart('Engagement');
+  }));
 }
 document.querySelector('.app-nav [aria-label="Back"]').addEventListener('click', () => window.history.back());
 const cardGrids = document.querySelectorAll('.goal-grid, .recommendation-grid');
@@ -42,12 +59,18 @@ const updateCardColumns = grid => {
   const columns = Math.max(1, Math.min(desired, fitting, visibleCards));
   grid.style.setProperty('--card-columns', columns);
   if (grid.classList.contains('olympus-grid')) {
-    grid.style.setProperty('--olympus-column-span', 12 / Math.min(columns, 4));
+    if (document.body.dataset.page === 'detail' && grid.classList.contains('recommendation-grid')) {
+      const gridColumnWidth = Math.max(0, (width - gap * 11) / 12);
+      const cardSpan = Math.max(1, Math.min(12, Math.floor((500 + gap) / (gridColumnWidth + gap))));
+      grid.style.setProperty('--olympus-column-span', cardSpan);
+    } else {
+      grid.style.setProperty('--olympus-column-span', 12 / Math.min(columns, 4));
+    }
   }
 };
 const gridObserver = new ResizeObserver(entries => entries.forEach(({target}) => updateCardColumns(target)));
 cardGrids.forEach(grid => { updateCardColumns(grid); gridObserver.observe(grid); });
-document.querySelectorAll('.segmented').forEach(group => group.addEventListener('click', event => { const button=event.target.closest('button'); if(!button)return; if(group.classList.contains('view-toggle') && button.getAttribute('aria-label')==='Table view')return; group.querySelectorAll('button').forEach(item=>{item.classList.toggle('active',item===button);item.setAttribute('aria-pressed',item===button)}); if(group.classList.contains('rec-status')){document.querySelectorAll('.recommendation-card').forEach(card=>{card.hidden=button.dataset.status==='all' ? (isRecommendations && card.dataset.status==='completed') : card.dataset.status!==(button.dataset.status==='activated'?'active':button.dataset.status) && !(button.dataset.status==='activated' && card.dataset.status==='activated');}); cardGrids.forEach(updateCardColumns);} if(group.classList.contains('view-toggle') && !group.classList.contains('rec-view'))document.querySelector('.goal-grid').classList.toggle('list-view',button.getAttribute('aria-label')==='Table view'); }));
+document.querySelectorAll('.segmented').forEach(group => group.addEventListener('click', event => { const button=event.target.closest('button'); if(!button)return; if(group.classList.contains('view-toggle') && button.getAttribute('aria-label')==='Table view')return; group.querySelectorAll('button').forEach(item=>{item.classList.toggle('active',item===button);item.setAttribute('aria-pressed',item===button)}); if(group.classList.contains('rec-status') && !isRecommendations){document.querySelectorAll('.recommendation-card').forEach(card=>{card.hidden=button.dataset.status==='all' ? false : card.dataset.status!==(button.dataset.status==='activated'?'active':button.dataset.status) && !(button.dataset.status==='activated' && card.dataset.status==='activated');}); cardGrids.forEach(updateCardColumns);} if(group.classList.contains('view-toggle') && !group.classList.contains('rec-view'))document.querySelector('.goal-grid').classList.toggle('list-view',button.getAttribute('aria-label')==='Table view'); }));
 
 if (isRecommendations || document.body.dataset.page === 'detail') {
   const bar = document.querySelector('.rec-filter-bar');
@@ -55,15 +78,15 @@ if (isRecommendations || document.body.dataset.page === 'detail') {
   const add = bar.querySelector('.rec-filter-add');
   const chips = bar.querySelector('.rec-filter-chips');
   const categories = {
-    status: { label: 'Status', options: [['all','All',50],['active','Active',8],['available','Available to Activate',26],['planned','In Planning',7],['testing','In Testing',7],['tested','Tested',2],['invalid','Invalid',0],['completed','Complete',7]] },
+    status: { label: 'Status', options: [['all','All',50],['active','Active',8],['available','Available to Activate',26],['planned','Saved',7],['testing','In Testing',7],['tested','Tested',2],['invalid','Invalid',0],['completed','Complete',7]] },
     goal: { label: 'Goals', options: [['all','All',52],['Increase Engagement','Increase Engagement'],['Increase Revenue','Increase Revenue'],['Increase Cost Efficiency','Increase Cost Efficiency'],['None','Non-Goal Related']] },
     type: { label: 'Type', options: ['All','Subject Line','Churn','Creative','Ad Type','Viewability','Audience','Location','Other','LTV','Send Time','Delivery Channel','SSP','Brand Safety','Budget'].map(label => [label === 'All' ? 'all' : label, label]) }
   };
   const baselineCards = [...document.querySelectorAll('.recommendation-grid .recommendation-card')];
   categories.goal.options.forEach(option => { if (option[0] !== 'all') option[2] = baselineCards.filter(card => (card.querySelector('.rec-header-goal')?.textContent.trim() || 'None') === option[0]).length; });
-  const currentStatuses = ['active', 'available', 'planned', 'testing', 'tested', 'invalid'];
+  const currentStatuses = isRecommendations ? ['active', 'available', 'planned', 'testing', 'tested', 'completed', 'invalid'] : ['active', 'available', 'planned', 'testing', 'tested', 'invalid'];
   const enabled = new Set(['status', 'goal', 'type']);
-  const applied = { status: new Set(['active', 'available', 'planned', 'testing', 'tested', 'invalid']), goal: new Set(document.body.dataset.page === 'detail' ? ['Increase Engagement'] : []), type: new Set() };
+  const applied = { status: new Set(isRecommendations ? [] : ['active', 'available', 'planned', 'testing', 'tested', 'invalid']), goal: new Set(document.body.dataset.page === 'detail' ? ['Increase Engagement'] : []), type: new Set() };
   const allCards = [...document.querySelectorAll('.recommendation-grid .recommendation-card')];
   const statusOf = card => card.dataset.status === 'activated' ? 'active' : card.dataset.status;
   const goalOf = card => card.querySelector('.rec-header-goal')?.textContent.trim() || 'None';
@@ -84,6 +107,14 @@ if (isRecommendations || document.body.dataset.page === 'detail') {
       card.hidden = (applied.status.size && !applied.status.has(status)) || (applied.goal.size && !applied.goal.has(goal)) || (applied.type.size && !applied.type.has(typeOf(card)));
     });
     cardGrids.forEach(updateCardColumns);
+    const statusTabs = document.querySelector('.recommendation-status-tabs');
+    if (statusTabs) {
+      const selected = !applied.status.size || currentStatuses.every(status => applied.status.has(status)) ? 'all' : applied.status.size === 1 ? [...applied.status][0] : null;
+      statusTabs.querySelectorAll('button').forEach(button => { const active = button.dataset.status === selected; button.classList.toggle('active', active); button.setAttribute('aria-pressed', String(active)); });
+      const activeStatus = statusTabs.querySelector('button.active')?.textContent.trim();
+      const heading = document.querySelector('#recommendations-grid-heading');
+      if (heading) heading.textContent = activeStatus ? `${activeStatus} Recommendations` : 'Recommendations';
+    }
     bar.querySelector('.filter-category-count').textContent = enabled.size ? `(${resultCount()})` : '';
     bar.querySelector('.filter-category-count').hidden = enabled.size === 0;
   }
@@ -98,7 +129,7 @@ if (isRecommendations || document.body.dataset.page === 'detail') {
       const panel = wrapper.querySelector('.rec-filter-popover');
       const updateAllState = () => {
         const all = panel.querySelector('input[value="all"]');
-        const options = [...panel.querySelectorAll('input:not([value="all"])')].filter(input => key !== 'status' || input.value !== 'completed');
+        const options = [...panel.querySelectorAll('input:not([value="all"])')].filter(input => currentStatuses.includes(input.value));
         const selected = options.filter(input => input.checked).length;
         if (key !== 'status' && selected) all.checked = selected === options.length;
         all.indeterminate = false;
@@ -113,7 +144,7 @@ if (isRecommendations || document.body.dataset.page === 'detail') {
         const all = panel.querySelector('input[value="all"]');
         const others = [...panel.querySelectorAll('input:not([value="all"])')];
         if (key === 'status') {
-          const current = others.filter(input => input.value !== 'completed');
+          const current = others.filter(input => currentStatuses.includes(input.value));
           if (event.target === all) current.forEach(input => { input.checked = all.checked; });
           else if (all.checked && !event.target.checked) {
             others.forEach(input => { input.checked = input === event.target; });
@@ -146,6 +177,16 @@ if (isRecommendations || document.body.dataset.page === 'detail') {
     renderChips();
   });
   bar.querySelector('.rec-filter-clear').addEventListener('click', () => { enabled.clear(); applied.status.clear(); applied.goal.clear(); applied.type.clear(); closePanels(); filterCards(); renderChips(); });
+  const statusTabs = document.querySelector('.recommendation-status-tabs');
+  statusTabs?.addEventListener('click', event => {
+    const button = event.target.closest('button[data-status]');
+    if (!button) return;
+    enabled.add('status');
+    applied.status = button.dataset.status === 'all' ? new Set() : new Set([button.dataset.status]);
+    closePanels();
+    filterCards();
+    renderChips();
+  });
   document.addEventListener('click', event => { if (!bar.contains(event.target)) closePanels(); });
   document.addEventListener('keydown', event => { if (event.key === 'Escape' && (!menu.hidden || openCategory)) { closePanels(); add.focus(); } });
   renderChips(); filterCards();

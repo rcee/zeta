@@ -111,6 +111,7 @@
       const nameCell = row.insertCell();
       const name = document.createElement('div');
       name.className = 'activate-name';
+      name.dataset.depth = depth;
       name.style.setProperty('--depth', depth);
       const spacer = document.createElement('span');
       spacer.className = 'activate-toggle-spacer';
@@ -119,6 +120,9 @@
       label.textContent = node.name;
       name.append(spacer, label);
       nameCell.append(name);
+      const nameCurrentGutter = row.insertCell();
+      nameCurrentGutter.className = 'name-current-gutter';
+      nameCurrentGutter.setAttribute('aria-hidden', 'true');
       const current = row.insertCell();
       if (node.children) { current.textContent = '-'; current.className = 'setting-empty'; }
       else current.append(settingStatus('Disabled'));
@@ -218,13 +222,30 @@
   const overviewButton = document.querySelector('#activate-now');
   const overviewActions = overviewButton.closest('.rec-detail-actions');
   appNav.append(overviewActions);
+  const activateMenu = document.createElement('div');
+  activateMenu.className = 'rec-activate-menu';
+  activateMenu.id = 'rec-activate-menu';
+  activateMenu.hidden = true;
+  activateMenu.innerHTML = '<button type="button" role="menuitem" data-menu-action="save">Save for Later</button><button type="button" role="menuitem" class="rec-menu-delete" data-menu-action="delete">Delete</button>';
+  activateMenu.setAttribute('role', 'menu');
+  overviewActions.append(activateMenu);
+  const menuTrigger = document.createElement('button');
+  menuTrigger.type = 'button';
+  menuTrigger.className = 'rec-dropdown-trigger';
+  menuTrigger.setAttribute('aria-label', 'More activation actions');
+  menuTrigger.setAttribute('aria-haspopup', 'menu');
+  menuTrigger.setAttribute('aria-expanded', 'false');
+  menuTrigger.setAttribute('aria-controls', 'rec-activate-menu');
+  overviewActions.insertBefore(menuTrigger, activateMenu);
   const oldBackButton = appNav.querySelector('[aria-label="Back"]');
   const backButton = oldBackButton.cloneNode(true);
   oldBackButton.replaceWith(backButton);
   const spinner = '<svg class="activation-spinner" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M14 8.00005C13.9999 9.26711 13.5988 10.5016 12.854 11.5267C12.1092 12.5517 11.059 13.3147 9.85392 13.7062C8.64886 14.0977 7.3508 14.0976 6.14576 13.7061C4.94073 13.3145 3.89059 12.5515 3.14584 11.5264C2.4011 10.5013 1.99999 9.26677 2 7.99971C2.00001 6.73265 2.40114 5.49812 3.14589 4.47305C3.89065 3.44798 4.9408 2.68499 6.14584 2.29343C7.35088 1.90188 8.64895 1.90186 9.854 2.29338" stroke="currentColor" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   statusBadge.setAttribute('aria-live', 'polite');
   const showActivation = (active, soften = false) => {
-    document.querySelector('.activation-title').textContent = `${activationState === 'active' ? 'Manage' : 'Activate'} Enable Mobile App delivery channel`;
+    const activationTitle = document.querySelector('.activation-title');
+    activationTitle.textContent = `${activationState === 'active' ? 'Manage' : 'Activate'} Enable Mobile App delivery channel`;
+    activationTitle.classList.toggle('activation-now-view', activationState !== 'active');
     views[0].classList.toggle('activation-return', !active && soften);
     views[0].hidden = active;
     views[1].hidden = !active;
@@ -259,29 +280,46 @@
   const visualization = document.createElement('section');
   visualization.className = 'rec-visualization';
   visualization.setAttribute('aria-label', 'Recommendation metrics');
-  visualization.innerHTML = `<div class="rec-impact-heading"><h2>Impact</h2><div class="segmented rec-metric-tabs" role="group" aria-label="Recommendation metrics view"><button type="button" data-metric-view="forecasts" aria-pressed="true" class="active">Forecasts</button><button type="button" data-metric-view="performance" aria-pressed="false">Performance</button></div></div><div class="rec-metric-views"><div class="rec-forecast-view"></div><section class="active-performance metric-view-inactive" aria-hidden="true" inert></section></div>`;
-  visualization.querySelector('.rec-forecast-view').prepend(forecastGrid);
-  const activePerformance = visualization.querySelector('.active-performance');
+  visualization.innerHTML = '<div class="rec-metric-views"></div>';
+  const header = document.createElement('div');
+  header.className = 'rec-chart-header';
+  const title = meta.querySelector('.rec-detail-title');
+  const titleGroup = document.createElement('div');
+  titleGroup.className = 'rec-chart-title';
+  const icon = document.createElement('span');
+  icon.className = 'chart-heading-icon';
+  icon.setAttribute('aria-hidden', 'true');
+  icon.style.setProperty('--chart-icon', 'url(assets/goals/phone.svg)');
+  const titleText = document.createElement('div');
+  titleText.append(title);
+  titleGroup.append(icon, titleText);
+  header.append(titleGroup);
+  meta.prepend(header);
+  const metricHeading = document.createElement('h2');
+  metricHeading.className = 'rec-metric-heading';
+  metricHeading.textContent = sampleActive ? 'Performance' : 'Forecasts';
+  const metricHeadingRow = document.createElement('div');
+  metricHeadingRow.className = 'rec-metric-heading-row';
+  metricHeadingRow.append(metricHeading);
+  visualization.prepend(metricHeadingRow);
+  const metricViews = visualization.querySelector('.rec-metric-views');
+  const forecastView = document.createElement('div');
+  forecastView.className = 'rec-forecast-view';
+  forecastView.append(forecastGrid);
+  const activePerformance = document.createElement('section');
+  activePerformance.className = 'active-performance';
+  metricViews.append(sampleActive ? activePerformance : forecastView);
   topRow.append(side, visualization);
   overviewColumns.before(topRow);
   const unified = document.createElement('article');
   unified.className = 'rec-unified';
   unified.append(side, recommendation, visualization, copy);
   overview.replaceChildren(unified);
-  const metricButtons = [...visualization.querySelectorAll('[data-metric-view]')];
-  const forecastView = visualization.querySelector('.rec-forecast-view');
-  function showMetricView(view) {
-    const isPerformance = view === 'performance';
-    forecastView.classList.toggle('metric-view-inactive', isPerformance);
-    forecastView.inert = isPerformance;
-    forecastView.setAttribute('aria-hidden', String(isPerformance));
-    activePerformance.classList.toggle('metric-view-inactive', !isPerformance);
-    activePerformance.inert = !isPerformance;
-    activePerformance.setAttribute('aria-hidden', String(!isPerformance));
-    metricButtons.forEach(button => { const selected = button.dataset.metricView === view; button.classList.toggle('active', selected); button.setAttribute('aria-pressed', String(selected)); });
+  function showRecommendationMetrics() {
+    const isActive = activationState === 'active';
+    metricHeading.textContent = isActive ? 'Performance' : 'Forecasts';
+    metricViews.replaceChildren(isActive ? activePerformance : forecastView);
   }
-  metricButtons.forEach(button => button.addEventListener('click', () => showMetricView(button.dataset.metricView)));
-  activePerformance.innerHTML = '<div class="rec-performance-empty"><div class="rec-inactive-chart" aria-hidden="true"><div class="rec-inactive-grid"><img src="assets/rec-inactive-grid.svg" alt=""><img src="assets/rec-inactive-grid.svg" alt=""><img src="assets/rec-inactive-grid.svg" alt=""></div><img class="rec-inactive-plots" src="assets/rec-inactive-plots.svg" alt=""></div><p>Activate this recommendation to track its performance.</p></div>';
   const renderActivePerformance = () => {
     const today = new Intl.DateTimeFormat(undefined, { month: 'short', day: 'numeric', year: 'numeric' }).format(new Date());
     const cards = metrics.map(metric => `<article class="forecast-card statistic-scorecard compact-area-card"><div class="scorecard-heading"><span class="scorecard-icon"><img src="assets/goals/${metric.icon}.svg" alt=""></span><div><h3>${metric.title}</h3></div></div><strong class="compact-area-value">0${metric.unit || ''}</strong><svg class="compact-area-chart" viewBox="0 0 240 70" role="img" aria-label="${metric.title}: zero as of ${today}"><path d="M 4 60 L 236 60" class="compact-area-line"/></svg><span class="compact-area-date">Today</span></article>`).join('');
@@ -291,9 +329,13 @@
     statusBadge.classList.replace('available', 'rec-status-active');
     statusBadge.textContent = 'Active';
     overviewButton.classList.add('rec-manage-button');
+    menuTrigger.hidden = true;
+    overviewButton.removeAttribute('aria-haspopup');
+    overviewButton.removeAttribute('aria-expanded');
+    overviewButton.removeAttribute('aria-controls');
     overviewButton.textContent = 'Manage';
     renderActivePerformance();
-    showMetricView('performance');
+    showRecommendationMetrics();
   }
   continueButton.addEventListener('click', () => {
     if (activationState !== 'available') return;
@@ -312,9 +354,13 @@
         statusBadge.classList.replace('available', 'rec-status-active');
         statusBadge.textContent = 'Active';
         overviewButton.classList.add('rec-manage-button');
+        menuTrigger.hidden = true;
+        overviewButton.removeAttribute('aria-haspopup');
+        overviewButton.removeAttribute('aria-expanded');
+        overviewButton.removeAttribute('aria-controls');
         overviewButton.textContent = 'Manage';
         renderActivePerformance();
-        showMetricView('performance');
+        showRecommendationMetrics();
         showActivation(false, true);
     }, 1100);
   });
@@ -322,5 +368,24 @@
   overviewButton.addEventListener('click', () => {
     showActivation(true);
     backButton.focus();
+  });
+  menuTrigger.addEventListener('click', () => {
+    const open = activateMenu.hidden;
+    activateMenu.hidden = !open;
+    menuTrigger.setAttribute('aria-expanded', String(open));
+    if (open) activateMenu.querySelector('button').focus();
+  });
+  document.addEventListener('click', event => {
+    if (!overviewActions.contains(event.target)) {
+      activateMenu.hidden = true;
+      menuTrigger.setAttribute('aria-expanded', 'false');
+    }
+  });
+  overviewActions.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !activateMenu.hidden) {
+      activateMenu.hidden = true;
+      menuTrigger.setAttribute('aria-expanded', 'false');
+      menuTrigger.focus();
+    }
   });
 })();

@@ -2,7 +2,6 @@
   const appearance = document.createElement('div');
   appearance.className = 'appearance';
   appearance.innerHTML = `<div class="appearance-menu" role="group" aria-label="Preview appearance" hidden>
-    <div class="appearance-row"><span>Version</span><div class="appearance-options"><button type="button" data-version="1" aria-pressed="false">1</button><button type="button" data-version="2" aria-pressed="false">2</button></div></div>
     <div class="appearance-row"><span>Theme</span><div class="appearance-options"><button type="button" disabled aria-pressed="false">Zeta</button><button type="button" aria-pressed="true">AthenaOS</button></div></div>
     <div class="appearance-row"><span>Mode</span><div class="appearance-options"><button type="button" data-mode="light" aria-pressed="true">Light</button><button type="button" data-mode="dark" aria-pressed="false">Dark</button></div></div>
     <div class="appearance-row"><span>Annotations</span><div class="appearance-options"><button type="button" disabled aria-pressed="true">Off</button><button type="button" disabled aria-pressed="false">On</button></div></div>
@@ -11,19 +10,6 @@
   const menu = appearance.querySelector('.appearance-menu');
   const trigger = appearance.querySelector('.appearance-trigger');
   const modeButtons = appearance.querySelectorAll('[data-mode]');
-  const isVersionOne = /\/version-1\//.test(location.pathname);
-  const currentVersion = isVersionOne ? '1' : '2';
-  appearance.querySelectorAll('[data-version]').forEach(button => {
-    button.setAttribute('aria-pressed', String(button.dataset.version === currentVersion));
-    button.addEventListener('click', () => {
-      if (button.dataset.version === currentVersion) return;
-      const destination = new URL(location.href);
-      destination.pathname = isVersionOne
-        ? destination.pathname.replace(/\/version-1\//, '/')
-        : destination.pathname.replace(/\/([^/]*)$/, '/version-1/$1');
-      location.assign(destination.href);
-    });
-  });
   function setMode(mode) {
     document.body.dataset.appearance = `athena-${mode}`;
     modeButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.mode === mode)));

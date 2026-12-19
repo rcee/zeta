@@ -28,7 +28,7 @@ body[data-appearance="athena-dark"] .tool-group,body[data-appearance="athena-dar
 body[data-appearance="athena-dark"] .tool-group button{background:#171717}
 body[data-appearance="athena-dark"] .goal-card,body[data-appearance="athena-dark"] .recommendation-card{background:rgba(23,23,23,.9)}
 body[data-appearance="athena-dark"] .goal-card .metrics div,body[data-appearance="athena-dark"] .rec-metric{background:#0a0a0a}
-body[data-appearance="athena-dark"] .goal-card .goal-icon,body[data-appearance="athena-dark"] .rec-card-icon{background:#0f172a;border-color:#334155}
+body[data-appearance="athena-dark"] .goal-card .goal-icon{background:#0f172a;border-color:#334155}
 body[data-appearance="athena-dark"] .progress-track{background:#27272a}
 body[data-appearance="athena-dark"] .badge,body[data-appearance="athena-dark"] .goal-card .badge,body[data-appearance="athena-dark"] .rec-card-status,body[data-appearance="athena-dark"] .rec-match{background:#14532d;color:#bbf7d0}
 body[data-appearance="athena-dark"] .rec-card-status.available{background:#1e3a8a;color:#bfdbfe}
@@ -46,3 +46,6 @@ body[data-appearance="athena-dark"] .rec-card-footer .rec-match,body[data-appear
 body[data-appearance="athena-dark"] .indexed-stat{background:var(--secondary);color:var(--foreground)}
 
 body[data-appearance="athena-dark"] .all-viz{border-color:var(--border)}
+
+:root{--secondary-foreground:oklch(12.8802% .0406031 264.695)}
+body[data-appearance="athena-dark"]{--secondary-foreground:oklch(98.5104% 3.6719e-8 89.8756)}
